@@ -2056,7 +2056,16 @@ document.getElementById(
             cart[p.id],
 
           price:
-            p.price
+            p.price,
+
+          // Снимок наличия до оформления: бот проверяет заказ уже
+          // после списания стока, без снимка заказ ровно в остаток
+          // выглядел как отсутствие товара.
+          stockQuantity:
+            Number(p.stockQuantity || 0),
+
+          available:
+            p.available === true
         })
       );
 
