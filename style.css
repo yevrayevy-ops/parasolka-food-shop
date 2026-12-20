@@ -191,3 +191,8 @@ input::placeholder, textarea::placeholder {
 .product-type { margin: 6px 0; font-size: 13px; font-weight: 600; }
 .stock-type { color: #16803c; }
 .preorder-type { color: #8a6500; }
+
+/* Language switcher */
+.lang-switch { display:flex; gap:8px; margin-top:10px; }
+.lang-switch button { border:1px solid #bbb; background:#fff; color:#222; border-radius:999px; padding:6px 12px; font-size:13px; cursor:pointer; }
+.lang-switch button.active { background:#2481cc; border-color:#2481cc; color:#fff; font-weight:700; }

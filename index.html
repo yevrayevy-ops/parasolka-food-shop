@@ -28,7 +28,13 @@
 
 <header>
 
-  <h1>🛍 Магазин</h1>
+  <h1 data-i18n="shop">🛍 Магазин</h1>
+
+  <div id="langSwitch" class="lang-switch">
+    <button type="button" data-lang="uk">Українська</button>
+    <button type="button" data-lang="en">English</button>
+    <button type="button" data-lang="hu">Magyar</button>
+  </div>
 
   <div id="user"></div>
 
@@ -46,13 +52,13 @@
 
   <section id="cart" class="cart">
 
-    <h2>🛒 Кошик</h2>
+    <h2 data-i18n="cart">🛒 Кошик</h2>
 
     <div id="cartItems"></div>
 
     <div class="total">
 
-      Разом:
+      <span data-i18n="total">Разом:</span>
 
       <strong id="total">
         0 Ft
@@ -63,6 +69,7 @@
     <button
       id="checkout"
       disabled
+      data-i18n="checkout"
     >
       Оформити замовлення
     </button>
@@ -80,6 +87,7 @@
     <button
       id="ordersButton"
       class="secondary"
+      data-i18n="myOrders"
     >
       📋 Мої замовлення
     </button>
@@ -104,14 +112,14 @@
 
   <div class="box">
 
-    <h2>
+    <h2 data-i18n="checkoutTitle">
       Оформлення замовлення
     </h2>
 
 
     <label>
 
-      Ім’я
+      <span data-i18n="name">Ім’я</span>
 
       <input
         id="name"
@@ -119,7 +127,7 @@
         autocomplete="off"
         autocapitalize="words"
         enterkeyhint="next"
-        placeholder="Ваше ім’я"
+        data-i18n-ph="namePh" placeholder="Ваше ім’я"
       >
 
     </label>
@@ -127,7 +135,7 @@
 
     <label>
 
-      Телефон
+      <span data-i18n="phone">Телефон</span>
 
       <input
         id="phone"
@@ -143,18 +151,18 @@
 
     <label>
 
-      Спосіб отримання
+      <span data-i18n="fulfillment">Спосіб отримання</span>
 
       <select id="fulfillment">
-        <option value="pickup">Самовивіз — безкоштовно</option>
-        <option value="delivery">Доставка — 2 000 Ft</option>
+        <option value="pickup" data-i18n="pickup">Самовивіз — безкоштовно</option>
+        <option value="delivery" data-i18n="delivery">Доставка — 2 000 Ft</option>
       </select>
 
     </label>
 
     <div id="deliveryFields" class="delivery-fields hidden">
       <label>
-        Район доставки
+        <span data-i18n="deliveryDistrict">Район доставки</span>
         <select id="deliveryDistrict">
           <option value="">Оберіть район</option>
           <option value="VI">VI район</option>
@@ -165,27 +173,27 @@
       </label>
 
       <label>
-        Адреса доставки (вулиця, номер будинку, квартира)
-        <input id="deliveryAddress" type="text" autocomplete="street-address" placeholder="Наприклад: Király utca 10, 2/5">
+        <span data-i18n="deliveryAddress">Адреса доставки (вулиця, номер будинку, квартира)</span>
+        <input id="deliveryAddress" type="text" autocomplete="street-address" data-i18n-ph="deliveryAddressPh" placeholder="Наприклад: Király utca 10, 2/5">
       </label>
-      <p class="delivery-note">Доставка доступна лише в районах VI, VII, VIII та IX Будапешта.</p>
+      <p class="delivery-note" data-i18n="deliveryNote">Доставка доступна лише в районах VI, VII, VIII та IX Будапешта.</p>
     </div>
 
     <div id="checkoutTotal" class="checkout-total" aria-live="polite"></div>
 
     <label>
 
-      Коментар
+      <span data-i18n="comment">Коментар</span>
 
       <textarea
         id="comment"
-        placeholder="Додаткова інформація"
+        data-i18n-ph="commentPh" placeholder="Додаткова інформація"
       ></textarea>
 
     </label>
 
 
-    <button id="send">
+    <button id="send" data-i18n="confirmOrder">
       Підтвердити замовлення
     </button>
 
@@ -193,6 +201,7 @@
     <button
       id="close"
       class="secondary"
+      data-i18n="back"
     >
       Назад
     </button>
@@ -211,7 +220,7 @@
 
   <div class="box">
 
-    <h2>
+    <h2 data-i18n="orderAccepted">
       ✅ Замовлення прийнято!
     </h2>
 
@@ -221,6 +230,7 @@
 
     <button
       id="showOrders"
+      data-i18n="myOrders"
     >
       📋 Мої замовлення
     </button>
@@ -229,6 +239,7 @@
     <button
       id="continueShopping"
       class="secondary"
+      data-i18n="backToShop"
     >
       🛍 Повернутися до магазину
     </button>

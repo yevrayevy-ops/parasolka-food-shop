@@ -12,8 +12,424 @@ const cart = {};
 
 const IN_STOCK_CATEGORY = "Товари в наявності";
 
+/* =========================================================
+   I18N: українська / English / Magyar
+   Product name translations live in translations.json
+   (generated from the catalog sheet columns K/L).
+========================================================= */
+
+const I18N = {
+  uk: {
+    shop: "🛍 Магазин",
+    title: "Магазин",
+    cart: "🛒 Кошик",
+    total: "Разом:",
+    checkout: "Оформити замовлення",
+    myOrders: "📋 Мої замовлення",
+    checkoutTitle: "Оформлення замовлення",
+    name: "Ім’я",
+    namePh: "Ваше ім’я",
+    phone: "Телефон",
+    fulfillment: "Спосіб отримання",
+    pickup: "Самовивіз — безкоштовно",
+    delivery: "Доставка — 2 000 Ft",
+    deliveryDistrict: "Район доставки",
+    chooseDistrict: "Оберіть район",
+    district: "район",
+    deliveryAddress: "Адреса доставки (вулиця, номер будинку, квартира)",
+    deliveryAddressPh: "Наприклад: Király utca 10, 2/5",
+    deliveryNote: "Доставка доступна лише в районах VI, VII, VIII та IX Будапешта.",
+    comment: "Коментар",
+    commentPh: "Додаткова інформація",
+    confirmOrder: "Підтвердити замовлення",
+    back: "Назад",
+    orderAccepted: "✅ Замовлення прийнято!",
+    backToShop: "🛍 Повернутися до магазину",
+    loadingProducts: "Завантажуємо товари…",
+    other: "Інше",
+    inStockCat: "🟢 Товари в наявності — можна забрати зараз",
+    canPickupNow: "🟢 Можна забрати зараз",
+    preorderBadge: "📦 Попереднє замовлення · знижка 10%",
+    outOfStock: " — немає в наявності",
+    onlyAvailable: "Доступно лише ",
+    pcs: " шт.",
+    cartEmpty: "Кошик поки порожній",
+    inStock: "🟢 Товари в наявності",
+    inStockSub: "Можна забрати зараз · без знижки",
+    preorder: "📦 Попереднє замовлення",
+    preorderSub: "Потрібно замовляти заздалегідь · знижка 10%",
+    subtotal: "Сума:",
+    discount: "Знижка 10%:",
+    afterDiscount: "Після знижки:",
+    toPay: "До сплати:",
+    parasolkaShare: "20% на користь Парасольки:",
+    loadProductsError: "Не вдалося завантажити товари.<br><br>Перевірте підключення до інтернету та спробуйте відкрити магазин ще раз.",
+    loadingOrders: "Завантажуємо замовлення…",
+    noOrders: "У вас ще немає замовлень.",
+    inStockShort: "Можна забрати зараз",
+    preorderShort: "Потрібно замовляти заздалегідь",
+    orderNo: "Замовлення №",
+    status: "Статус:",
+    subtotalBefore: "Сума до знижки:",
+    commentLabel: "Коментар:",
+    noTelegramId: "Не вдалося визначити Telegram ID.<br><br>Відкрийте магазин через Telegram.",
+    loadOrdersError: "Не вдалося завантажити замовлення.<br><br>Спробуйте ще раз.",
+    itemsWithDiscount: "Товари з урахуванням знижки:",
+    deliveryLabel: "Доставка:",
+    enterNamePhone: "Вкажіть ім’я та телефон",
+    deliveryDistrictsOnly: "Доставка доступна лише в районах VI, VII, VIII та IX.",
+    enterAddress: "Вкажіть адресу доставки.",
+    cartEmptyAlert: "Кошик порожній",
+    sending: "Відправляємо…",
+    orderSent: "Замовлення відправлено! Ми зв’яжемося з вами для підтвердження.",
+    orderSendError: "Не вдалося відправити замовлення. Спробуйте ще раз.",
+    hello: "Вітаємо, ",
+    categories: {
+      "Товари в наявності": "Товари в наявності",
+      "Ковбаси та м'ясні делікатеси": "Ковбаси та м'ясні делікатеси",
+      "Солодощі": "Солодощі",
+      "Рибні снеки": "Рибні снеки",
+      "Сири": "Сири",
+      "Риба та морепродукти": "Риба та морепродукти",
+      "Ікра Lemberg": "Ікра Lemberg",
+      "Снеки та грінки": "Снеки та грінки",
+      "Соуси та приправи": "Соуси та приправи",
+      "Мед": "Мед",
+      "Ікра": "Ікра",
+      "Соління та ферментовані овочі": "Соління та ферментовані овочі",
+      "Горіхи та насіння": "Горіхи та насіння",
+      "М'ясо та делікатеси": "М'ясо та делікатеси",
+      "Консервація та готові страви": "Консервація та готові страви",
+      "Чай та напої": "Чай та напої",
+      "Снеки": "Снеки",
+      "Ковбаси та м’ясні снеки": "Ковбаси та м’ясні снеки",
+      "Соуси та заправки": "Соуси та заправки",
+      "Бакалія": "Бакалія",
+      "Інше": "Інше"
+    },
+    statuses: {}
+  },
+  en: {
+    shop: "🛍 Shop",
+    title: "Shop",
+    cart: "🛒 Cart",
+    total: "Total:",
+    checkout: "Checkout",
+    myOrders: "📋 My orders",
+    checkoutTitle: "Checkout",
+    name: "Name",
+    namePh: "Your name",
+    phone: "Phone",
+    fulfillment: "How to receive",
+    pickup: "Pickup — free",
+    delivery: "Delivery — 2,000 Ft",
+    deliveryDistrict: "Delivery district",
+    chooseDistrict: "Choose a district",
+    district: "district",
+    deliveryAddress: "Delivery address (street, house number, flat)",
+    deliveryAddressPh: "E.g.: Király utca 10, 2/5",
+    deliveryNote: "Delivery is available only in districts VI, VII, VIII and IX of Budapest.",
+    comment: "Comment",
+    commentPh: "Additional information",
+    confirmOrder: "Confirm order",
+    back: "Back",
+    orderAccepted: "✅ Order accepted!",
+    backToShop: "🛍 Back to the shop",
+    loadingProducts: "Loading products…",
+    other: "Other",
+    inStockCat: "🟢 In stock — ready for pickup now",
+    canPickupNow: "🟢 Ready for pickup now",
+    preorderBadge: "📦 Pre-order · 10% discount",
+    outOfStock: " — out of stock",
+    onlyAvailable: "Only ",
+    pcs: " pcs available",
+    cartEmpty: "Your cart is empty",
+    inStock: "🟢 In stock",
+    inStockSub: "Ready for pickup now · no discount",
+    preorder: "📦 Pre-order",
+    preorderSub: "Order in advance · 10% discount",
+    subtotal: "Subtotal:",
+    discount: "10% discount:",
+    afterDiscount: "After discount:",
+    toPay: "To pay:",
+    parasolkaShare: "20% goes to Parasolka:",
+    loadProductsError: "Could not load products.<br><br>Check your internet connection and try opening the shop again.",
+    loadingOrders: "Loading orders…",
+    noOrders: "You have no orders yet.",
+    inStockShort: "Ready for pickup now",
+    preorderShort: "Order in advance",
+    orderNo: "Order #",
+    status: "Status:",
+    subtotalBefore: "Subtotal before discount:",
+    commentLabel: "Comment:",
+    noTelegramId: "Could not determine your Telegram ID.<br><br>Please open the shop via Telegram.",
+    loadOrdersError: "Could not load orders.<br><br>Please try again.",
+    itemsWithDiscount: "Items with discount:",
+    deliveryLabel: "Delivery:",
+    enterNamePhone: "Please enter your name and phone",
+    deliveryDistrictsOnly: "Delivery is available only in districts VI, VII, VIII and IX.",
+    enterAddress: "Please enter the delivery address.",
+    cartEmptyAlert: "Your cart is empty",
+    sending: "Sending…",
+    orderSent: "Order sent! We will contact you to confirm.",
+    orderSendError: "Could not send the order. Please try again.",
+    hello: "Hello, ",
+    categories: {
+      "Товари в наявності": "In stock",
+      "Ковбаси та м'ясні делікатеси": "Sausages & meat delicacies",
+      "Солодощі": "Sweets",
+      "Рибні снеки": "Fish snacks",
+      "Сири": "Cheeses",
+      "Риба та морепродукти": "Fish & seafood",
+      "Ікра Lemberg": "Lemberg caviar",
+      "Снеки та грінки": "Snacks & croutons",
+      "Соуси та приправи": "Sauces & seasonings",
+      "Мед": "Honey",
+      "Ікра": "Caviar & roe",
+      "Соління та ферментовані овочі": "Pickles & fermented vegetables",
+      "Горіхи та насіння": "Nuts & seeds",
+      "М'ясо та делікатеси": "Meat & delicacies",
+      "Консервація та готові страви": "Canned food & ready meals",
+      "Чай та напої": "Tea & drinks",
+      "Снеки": "Snacks",
+      "Ковбаси та м’ясні снеки": "Sausages & meat snacks",
+      "Соуси та заправки": "Sauces & dressings",
+      "Бакалія": "Groceries",
+      "Інше": "Other"
+    },
+    statuses: {
+      "Новый": "New",
+      "Новий": "New",
+      "заказ выдан": "Issued",
+      "заказ выдан заказчику": "Issued",
+      "ждёт выдачи": "Waiting for pickup",
+      "Отменён": "Cancelled",
+      "Скасовано": "Cancelled"
+    }
+  },
+  hu: {
+    shop: "🛍 Bolt",
+    title: "Bolt",
+    cart: "🛒 Kosár",
+    total: "Összesen:",
+    checkout: "Megrendelés",
+    myOrders: "📋 Rendeléseim",
+    checkoutTitle: "Megrendelés leadása",
+    name: "Név",
+    namePh: "Az Ön neve",
+    phone: "Telefon",
+    fulfillment: "Átvétel módja",
+    pickup: "Személyes átvétel — ingyenes",
+    delivery: "Kiszállítás — 2 000 Ft",
+    deliveryDistrict: "Kiszállítási kerület",
+    chooseDistrict: "Válasszon kerületet",
+    district: "kerület",
+    deliveryAddress: "Kiszállítási cím (utca, házszám, lakás)",
+    deliveryAddressPh: "Pl.: Király utca 10, 2/5",
+    deliveryNote: "Kiszállítás csak Budapest VI., VII., VIII. és IX. kerületébe érhető el.",
+    comment: "Megjegyzés",
+    commentPh: "További információ",
+    confirmOrder: "Rendelés megerősítése",
+    back: "Vissza",
+    orderAccepted: "✅ Rendelés elfogadva!",
+    backToShop: "🛍 Vissza a boltba",
+    loadingProducts: "Termékek betöltése…",
+    other: "Egyéb",
+    inStockCat: "🟢 Készleten — azonnal átvehető",
+    canPickupNow: "🟢 Azonnal átvehető",
+    preorderBadge: "📦 Előrendelés · 10% kedvezmény",
+    outOfStock: " — nincs készleten",
+    onlyAvailable: "Csak ",
+    pcs: " db érhető el",
+    cartEmpty: "A kosár üres",
+    inStock: "🟢 Készleten",
+    inStockSub: "Azonnal átvehető · kedvezmény nélkül",
+    preorder: "📦 Előrendelés",
+    preorderSub: "Előre kell rendelni · 10% kedvezmény",
+    subtotal: "Összeg:",
+    discount: "10% kedvezmény:",
+    afterDiscount: "Kedvezmény után:",
+    toPay: "Fizetendő:",
+    parasolkaShare: "20% a Parasolka javára:",
+    loadProductsError: "Nem sikerült betölteni a termékeket.<br><br>Ellenőrizze az internetkapcsolatot, és nyissa meg újra a boltot.",
+    loadingOrders: "Rendelések betöltése…",
+    noOrders: "Még nincs rendelése.",
+    inStockShort: "Azonnal átvehető",
+    preorderShort: "Előre kell rendelni",
+    orderNo: "Rendelés #",
+    status: "Állapot:",
+    subtotalBefore: "Összeg kedvezmény előtt:",
+    commentLabel: "Megjegyzés:",
+    noTelegramId: "Nem sikerült meghatározni a Telegram-azonosítót.<br><br>Nyissa meg a boltot Telegramon keresztül.",
+    loadOrdersError: "Nem sikerült betölteni a rendeléseket.<br><br>Próbálja újra.",
+    itemsWithDiscount: "Termékek kedvezménnyel:",
+    deliveryLabel: "Kiszállítás:",
+    enterNamePhone: "Adja meg a nevét és telefonszámát",
+    deliveryDistrictsOnly: "Kiszállítás csak a VI., VII., VIII. és IX. kerületbe érhető el.",
+    enterAddress: "Adja meg a kiszállítási címet.",
+    cartEmptyAlert: "A kosár üres",
+    sending: "Küldés…",
+    orderSent: "Rendelés elküldve! Hamarosan felvesszük Önnel a kapcsolatot a megerősítéshez.",
+    orderSendError: "Nem sikerült elküldeni a rendelést. Próbálja újra.",
+    hello: "Üdvözöljük, ",
+    categories: {
+      "Товари в наявності": "Készleten",
+      "Ковбаси та м'ясні делікатеси": "Kolbászok és húsdelikáteszek",
+      "Солодощі": "Édességek",
+      "Рибні снеки": "Halas snackek",
+      "Сири": "Sajtok",
+      "Риба та морепродукти": "Halak és tenger gyümölcsei",
+      "Ікра Lemberg": "Lemberg kaviár",
+      "Снеки та грінки": "Snackek és pirított kockák",
+      "Соуси та приправи": "Szószok és fűszerek",
+      "Мед": "Méz",
+      "Ікра": "Kaviár és ikra",
+      "Соління та ферментовані овочі": "Savanyúságok és fermentált zöldségek",
+      "Горіхи та насіння": "Diófélék és magvak",
+      "М'ясо та делікатеси": "Húsok és delikáteszek",
+      "Консервація та готові страви": "Konzervek és készételek",
+      "Чай та напої": "Tea és italok",
+      "Снеки": "Snackek",
+      "Ковбаси та м’ясні снеки": "Kolbászok és húsos snackek",
+      "Соуси та заправки": "Szószok és öntetek",
+      "Бакалія": "Élelmiszerek",
+      "Інше": "Egyéb"
+    },
+    statuses: {
+      "Новый": "Új",
+      "Новий": "Új",
+      "заказ выдан": "Kiadva",
+      "заказ выдан заказчику": "Kiadva",
+      "ждёт выдачи": "Átvételre vár",
+      "Отменён": "Törölve",
+      "Скасовано": "Törölve"
+    }
+  }
+};
+
+const LANGS = ["uk", "en", "hu"];
+
+function initialLang() {
+  try {
+    const saved = localStorage.getItem("parasolka_lang");
+    if (LANGS.includes(saved)) return saved;
+  } catch (e) {}
+  const tgLang = String(
+    tg?.initDataUnsafe?.user?.language_code || ""
+  ).slice(0, 2).toLowerCase();
+  return LANGS.includes(tgLang) ? tgLang : "uk";
+}
+
+let lang = initialLang();
+let productTranslations = {};
+let productNameByUk = {};
+
+function t(key) {
+  return I18N[lang][key] || I18N.uk[key] || key;
+}
+
+function categoryName(cat) {
+  return I18N[lang].categories[cat] || cat;
+}
+
+function productName(p) {
+  if (lang === "uk") return p.name;
+  const tr = productTranslations[String(p.id)];
+  if (tr && tr[lang]) return tr[lang];
+  const direct = lang === "en" ? p.nameEn : p.nameHu;
+  return direct || p.name;
+}
+
+function orderItemName(item) {
+  if (lang === "uk") return item.name;
+  const byId = item.id != null
+    ? productTranslations[String(item.id)]
+    : null;
+  if (byId && byId[lang]) return byId[lang];
+  const byName = productNameByUk[String(item.name || "").trim()];
+  if (byName && byName[lang]) return byName[lang];
+  return item.name;
+}
+
+function statusName(status) {
+  const s = String(status || "").trim();
+  return I18N[lang].statuses[s] || s || "—";
+}
+
+function descriptionText(p) {
+  const d = String(p.description || "").trim();
+  if (!d || lang === "uk") return d;
+  return d
+    .replace(/(\d+)\s*шт\.?/g, lang === "en" ? "$1 pcs" : "$1 db")
+    .replace(/(\d+)\s*г(?![а-яіїєґ])/gi, "$1 g")
+    .replace(/(\d+)\s*кг/gi, "$1 kg")
+    .replace(/(\d+)\s*мл/gi, "$1 ml")
+    .replace(/(\d+)\s*л(?![а-яіїєґ])/gi, "$1 l");
+}
+
+async function loadTranslations() {
+  try {
+    const response = await fetch("translations.json", { cache: "no-store" });
+    if (!response.ok) return;
+    const data = await response.json();
+    productTranslations = data || {};
+    productNameByUk = {};
+    Object.values(productTranslations).forEach(tr => {
+      if (tr && tr.uk) productNameByUk[String(tr.uk).trim()] = tr;
+    });
+    if (products.length) render();
+  } catch (e) {
+    console.log("translations.json not loaded", e);
+  }
+}
+
+function applyStaticTexts() {
+  document.documentElement.lang = lang;
+  document.title = t("title");
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    el.textContent = t(el.dataset.i18n);
+  });
+  document.querySelectorAll("[data-i18n-ph]").forEach(el => {
+    el.placeholder = t(el.dataset.i18nPh);
+  });
+  document.querySelectorAll("#langSwitch button").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.lang === lang);
+  });
+  const district = document.getElementById("deliveryDistrict");
+  if (district) {
+    [...district.options].forEach(opt => {
+      if (!opt.value) opt.textContent = t("chooseDistrict");
+      else opt.textContent = opt.value + " " + t("district");
+    });
+  }
+  updateGreeting();
+  if (typeof updateCheckoutDeliveryUI === "function") {
+    try { updateCheckoutDeliveryUI(); } catch (e) {}
+  }
+}
+
+function setLang(next) {
+  if (!LANGS.includes(next)) return;
+  lang = next;
+  try { localStorage.setItem("parasolka_lang", lang); } catch (e) {}
+  applyStaticTexts();
+  render();
+}
+
+function updateGreeting() {
+  const user = tg?.initDataUnsafe?.user;
+  const el = document.getElementById("user");
+  if (el && user) {
+    el.textContent = t("hello") + (user.first_name || "");
+  }
+}
+
+
+
 const money = n =>
-  Number(n || 0).toLocaleString("uk-UA") + " Ft";
+  Number(n || 0).toLocaleString(
+    lang === "en" ? "en-US" : lang === "hu" ? "hu-HU" : "uk-UA"
+  ) + " Ft";
 
 function escapeHtml(value) {
   return String(value ?? "")
@@ -204,7 +620,7 @@ function render() {
 
   if (!products.length) {
     catalog.innerHTML =
-      '<div class="loading">Завантажуємо товари…</div>';
+      '<div class="loading">' + t("loadingProducts") + '</div>';
 
     renderCart();
 
@@ -221,7 +637,7 @@ function render() {
         products.map(
           p =>
             p.category ||
-            "Інше"
+            t("other")
         )
       )
     ];
@@ -261,10 +677,10 @@ function render() {
 
       if (cat === IN_STOCK_CATEGORY) {
         summary.textContent =
-          "🟢 Товари в наявності — можна забрати зараз";
+          t("inStockCat");
       } else {
         summary.textContent =
-          "📦 " + cat;
+          "📦 " + categoryName(cat);
       }
 
       details.appendChild(
@@ -280,7 +696,7 @@ function render() {
         "category-products";
 
       const categoryProducts = products.filter(
-        p => (p.category || "Інше") === cat
+        p => (p.category || t("other")) === cat
       );
 
       const appendProduct = (target, p) => {
@@ -290,21 +706,21 @@ function render() {
         const photo = p.photo ? `
           <img src="${escapeHtml(p.photo)}" alt="" class="product-photo">
         ` : "";
-        const description = p.description ? `
-          <div class="description">${escapeHtml(p.description)}</div>
+        const description = descriptionText(p) ? `
+          <div class="description">${escapeHtml(descriptionText(p))}</div>
         ` : "";
         const productType = isInStockProduct(p) ? `
-          <div class="product-type stock-type">🟢 Можна забрати зараз</div>
+          <div class="product-type stock-type">${t("canPickupNow")}</div>
         ` : `
-          <div class="product-type preorder-type">📦 Попереднє замовлення · знижка 10%</div>
+          <div class="product-type preorder-type">${t("preorderBadge")}</div>
         `;
 
         d.innerHTML = `
           ${photo}
-          <h3>${escapeHtml(p.name)}</h3>
+          <h3>${escapeHtml(productName(p))}</h3>
           ${description}
           ${productType}
-          <div class="price">${money(p.price)}${!p.available ? " — немає в наявності" : ""}</div>
+          <div class="price">${money(p.price)}${!p.available ? t("outOfStock") : ""}</div>
           <div class="controls">
             <button ${!p.available ? "disabled" : ""} onclick="change(${JSON.stringify(p.id)}, -1)">−</button>
             <span class="qty">${q}</span>
@@ -318,7 +734,7 @@ function render() {
         // Внутри общего раздела наличия показываем подкатегории.
         const subgroups = new Map();
         categoryProducts.forEach(p => {
-          const subcategory = String(p.subcategory || "").trim() || "Інше";
+          const subcategory = String(p.subcategory || "").trim() || t("other");
           if (!subgroups.has(subcategory)) subgroups.set(subcategory, []);
           subgroups.get(subcategory).push(p);
         });
@@ -330,7 +746,7 @@ function render() {
           subDetails.open = openSubcategories.has(subcategory);
 
           const subSummary = document.createElement("summary");
-          subSummary.textContent = "🗂 " + subcategory;
+          subSummary.textContent = "🗂 " + categoryName(subcategory);
           subDetails.appendChild(subSummary);
 
           const subProducts = document.createElement("div");
@@ -405,11 +821,11 @@ function change(id, delta) {
   ) {
 
     alert(
-      "Доступно лише " +
+      t("onlyAvailable") +
       Number(
         product.stockQuantity || 0
       ) +
-      " шт."
+      t("pcs")
     );
 
     return;
@@ -527,7 +943,7 @@ function renderCart() {
     !preorderItems.length
   ) {
     el.innerHTML =
-      "Кошик поки порожній";
+      t("cartEmpty");
   } else {
     let html = "";
 
@@ -553,7 +969,7 @@ function renderCart() {
               margin-bottom:8px;
             "
           >
-            🟢 Товари в наявності
+            ${t("inStock")}
           </div>
 
           <div
@@ -563,7 +979,7 @@ function renderCart() {
               margin-bottom:8px;
             "
           >
-            Можна забрати зараз · без знижки
+            ${t("inStockSub")}
           </div>
       `;
 
@@ -573,7 +989,7 @@ function renderCart() {
             <div class="cartrow">
               <span>
                 ${escapeHtml(
-                  p.name
+                  productName(p)
                 )}
                 ×
                 ${cart[p.id]}
@@ -600,7 +1016,7 @@ function renderCart() {
               font-weight:700;
             "
           >
-            Разом:
+            ${t("total")}
             ${money(
               inStockSubtotal
             )}
@@ -631,7 +1047,7 @@ function renderCart() {
               margin-bottom:8px;
             "
           >
-            📦 Попереднє замовлення
+            ${t("preorder")}
           </div>
 
           <div
@@ -641,7 +1057,7 @@ function renderCart() {
               margin-bottom:8px;
             "
           >
-            Потрібно замовляти заздалегідь · знижка 10%
+            ${t("preorderSub")}
           </div>
       `;
 
@@ -651,7 +1067,7 @@ function renderCart() {
             <div class="cartrow">
               <span>
                 ${escapeHtml(
-                  p.name
+                  productName(p)
                 )}
                 ×
                 ${cart[p.id]}
@@ -683,7 +1099,7 @@ function renderCart() {
               "
             >
               <span>
-                Сума:
+                ${t("subtotal")}
               </span>
 
               <strong>
@@ -702,7 +1118,7 @@ function renderCart() {
               "
             >
               <span>
-                Знижка 10%:
+                ${t("discount")}
               </span>
 
               <strong>
@@ -721,7 +1137,7 @@ function renderCart() {
               "
             >
               <span>
-                Після знижки:
+                ${t("afterDiscount")}
               </span>
 
               <strong>
@@ -753,7 +1169,7 @@ function renderCart() {
       border-top:2px solid #ddd;
     "
   >
-    <span>До сплати:</span>
+    <span>${t("toPay")}</span>
     <strong>${money(total)}</strong>
   </div>
 
@@ -764,7 +1180,7 @@ function renderCart() {
       padding-top:8px;
     "
   >
-    <span>20% на користь Парасольки:</span>
+    <span>${t("parasolkaShare")}</span>
     <strong>${money(parasolkaAmount)}</strong>
   </div>
 `;
@@ -785,7 +1201,7 @@ async function loadProducts() {
     );
 
   catalog.innerHTML =
-    '<div class="loading">Завантажуємо товари…</div>';
+    '<div class="loading">' + t("loadingProducts") + '</div>';
 
   try {
     const response =
@@ -843,16 +1259,7 @@ async function loadProducts() {
       error
     );
 
-    catalog.innerHTML = `
-      <div class="loading">
-        Не вдалося завантажити товари.
-
-        <br><br>
-
-        Перевірте підключення до інтернету
-        та спробуйте відкрити магазин ще раз.
-      </div>
-    `;
+    catalog.innerHTML = `<div class="loading">${t("loadProductsError")}</div>`;
 
     renderCart();
   }
@@ -915,7 +1322,7 @@ function createOrdersModal() {
       >
 
         <h2 style="margin:0;">
-          📋 Мої замовлення
+          ${t("myOrders")}
         </h2>
 
         <button
@@ -936,7 +1343,7 @@ function createOrdersModal() {
       </div>
 
       <div id="ordersContent">
-        Завантажуємо замовлення…
+        ${t("loadingOrders")}
       </div>
 
     </div>
@@ -988,9 +1395,7 @@ function setupMyOrdersButton() {
       ].find(
         button =>
           button.textContent
-            .includes(
-              "Мої замовлення"
-            )
+            .includes("Мої замовлення") || button.textContent.includes("My orders") || button.textContent.includes("Rendeléseim")
       );
   }
 
@@ -1032,7 +1437,7 @@ function formatOrderDate(date) {
     }
 
     return d.toLocaleString(
-      "uk-UA",
+      (lang === "en" ? "en-GB" : lang === "hu" ? "hu-HU" : "uk-UA"),
       {
         day: "2-digit",
         month: "2-digit",
@@ -1070,7 +1475,7 @@ function renderOrders(
           color:#666;
         "
       >
-        У вас ще немає замовлень.
+        ${t("noOrders")}
       </div>
     `;
 
@@ -1119,9 +1524,7 @@ function renderOrders(
                           font-weight:600;
                         "
                       >
-                        ${escapeHtml(
-                          item.name
-                        )}
+                        ${escapeHtml(orderItemName(item))}
                       </div>
 
                       <div
@@ -1171,7 +1574,7 @@ function renderOrders(
                     margin-bottom:5px;
                   "
                 >
-                  🟢 Товари в наявності
+                  ${t("inStock")}
                 </div>
 
                 <div
@@ -1181,7 +1584,7 @@ function renderOrders(
                     margin-bottom:5px;
                   "
                 >
-                  Можна забрати зараз
+                  ${t("inStockShort")}
                 </div>
 
                 ${renderOrderItems(
@@ -1213,7 +1616,7 @@ function renderOrders(
                     margin-bottom:5px;
                   "
                 >
-                  📦 Попереднє замовлення
+                  ${t("preorder")}
                 </div>
 
                 <div
@@ -1223,7 +1626,7 @@ function renderOrders(
                     margin-bottom:5px;
                   "
                 >
-                  Потрібно замовляти заздалегідь
+                  ${t("preorderShort")}
                 </div>
 
                 ${renderOrderItems(
@@ -1254,7 +1657,7 @@ function renderOrders(
               >
 
                 <strong>
-                  Замовлення №
+                  ${t("orderNo")}
                   ${escapeHtml(
                     order.orderNumber
                   )}
@@ -1279,12 +1682,11 @@ function renderOrders(
                   color:#555;
                 "
               >
-                Статус:
+                ${t("status")}
 
                 <b>
                   ${escapeHtml(
-                    order.status ||
-                    "—"
+                    statusName(order.status)
                   )}
                 </b>
               </div>
@@ -1299,7 +1701,7 @@ function renderOrders(
               >
 
                 <div>
-                  Сума до знижки:
+                  ${t("subtotalBefore")}
 
                   <b>
                     ${money(
@@ -1313,7 +1715,7 @@ function renderOrders(
                     color:#a33;
                   "
                 >
-                  Знижка 10%:
+                  ${t("discount")}
 
                   −${money(
                     order.onlineDiscount
@@ -1326,7 +1728,7 @@ function renderOrders(
                     margin-top:4px;
                   "
                 >
-                  До сплати:
+                  ${t("toPay")}
 
                   <b>
                     ${money(
@@ -1341,7 +1743,7 @@ function renderOrders(
                     font-size:14px;
                   "
                 >
-                  20% на користь Парасольки:
+                  ${t("parasolkaShare")}
 
                   ${money(
                     order.parasolkaAmount
@@ -1362,7 +1764,7 @@ function renderOrders(
                     >
 
                       <b>
-                        Коментар:
+                        ${t("commentLabel")}
                       </b>
 
                       <br>
@@ -1399,17 +1801,7 @@ async function loadMyOrders() {
   modal.style.display =
     "block";
 
-  content.innerHTML = `
-    <div
-      style="
-        text-align:center;
-        padding:30px;
-        color:#666;
-      "
-    >
-      Завантажуємо замовлення…
-    </div>
-  `;
+  content.innerHTML = `<div style="text-align:center;padding:30px;color:#666;">${t("loadingOrders")}</div>`;
 
   const telegramId =
     getTelegramId();
@@ -1423,11 +1815,7 @@ async function loadMyOrders() {
           color:#b00;
         "
       >
-        Не вдалося визначити Telegram ID.
-
-        <br><br>
-
-        Відкрийте магазин через Telegram.
+        ${t("noTelegramId")}
       </div>
     `;
 
@@ -1485,12 +1873,7 @@ async function loadMyOrders() {
           color:#b00;
         "
       >
-        Не вдалося завантажити
-        замовлення.
-
-        <br><br>
-
-        Спробуйте ще раз.
+        ${t("loadOrdersError")}
       </div>
     `;
   }
@@ -1532,9 +1915,9 @@ function updateCheckoutDeliveryUI() {
   const calculation = getCartCalculation();
   const finalTotal = calculation.total + (isDelivery ? DELIVERY_FEE : 0);
   checkoutTotal.innerHTML = `
-    <div class="checkout-total-line"><span>Товари з урахуванням знижки:</span><strong>${money(calculation.total)}</strong></div>
-    <div class="checkout-total-line"><span>Доставка:</span><strong>${isDelivery ? money(DELIVERY_FEE) : "0 Ft"}</strong></div>
-    <div class="checkout-total-line checkout-grand-total"><span>До сплати:</span><strong>${money(finalTotal)}</strong></div>
+    <div class="checkout-total-line"><span>${t("itemsWithDiscount")}</span><strong>${money(calculation.total)}</strong></div>
+    <div class="checkout-total-line"><span>${t("deliveryLabel")}</span><strong>${isDelivery ? money(DELIVERY_FEE) : "0 Ft"}</strong></div>
+    <div class="checkout-total-line checkout-grand-total"><span>${t("toPay")}</span><strong>${money(finalTotal)}</strong></div>
   `;
 }
 
@@ -1575,9 +1958,7 @@ document.getElementById(
       !name ||
       !phone
     ) {
-      alert(
-        "Вкажіть ім’я та телефон"
-      );
+      alert(t("enterNamePhone"));
 
       return;
     }
@@ -1595,11 +1976,11 @@ document.getElementById(
 
     if (fulfillment === "delivery") {
       if (!["VI", "VII", "VIII", "IX"].includes(deliveryDistrict)) {
-        alert("Доставка доступна лише в районах VI, VII, VIII та IX.");
+        alert(t("deliveryDistrictsOnly"));
         return;
       }
       if (!deliveryAddress) {
-        alert("Вкажіть адресу доставки.");
+        alert(t("enterAddress"));
         return;
       }
     }
@@ -1637,9 +2018,7 @@ document.getElementById(
       );
 
     if (!items.length) {
-      alert(
-        "Кошик порожній"
-      );
+      alert(t("cartEmptyAlert"));
 
       return;
     }
@@ -1719,8 +2098,7 @@ document.getElementById(
     sendButton.disabled =
       true;
 
-    sendButton.textContent =
-      "Відправляємо…";
+    sendButton.textContent = t("sending");
 
     try {
 
@@ -1816,9 +2194,7 @@ document.getElementById(
 
       render();
 
-      alert(
-        "Замовлення відправлено! Ми зв’яжемося з вами для підтвердження."
-      );
+alert(t("orderSent"));
 
     } catch (error) {
 
@@ -1826,44 +2202,27 @@ document.getElementById(
         error
       );
 
-      alert(
-        "Не вдалося відправити замовлення. Спробуйте ще раз."
-      );
+alert(t("orderSendError"));
 
     } finally {
 
       sendButton.disabled =
         false;
 
-      sendButton.textContent =
-        "Підтвердити замовлення";
+      sendButton.textContent = t("confirmOrder");
     }
   };
-
-/* =========================================================
-   USER GREETING
-========================================================= */
-
-if (
-  tg?.initDataUnsafe?.user
-) {
-  document.getElementById(
-    "user"
-  ).textContent =
-    "Вітаємо, " +
-    (
-      tg.initDataUnsafe.user
-        .first_name ||
-      ""
-    );
-}
 
 /* =========================================================
    START
 ========================================================= */
 
+document.querySelectorAll("#langSwitch button").forEach(btn => {
+  btn.onclick = () => setLang(btn.dataset.lang);
+});
+
+applyStaticTexts();
 createOrdersModal();
-
 setupMyOrdersButton();
-
+loadTranslations();
 loadProducts();

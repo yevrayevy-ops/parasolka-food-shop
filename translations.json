@@ -1,0 +1,1277 @@
+{
+ "1": {
+  "uk": "Ікра лососева форелі 250 г (скло)",
+  "en": "Trout salmon roe 250 g (glass jar)",
+  "hu": "Pisztráng lazacikra 250 g (üveg)"
+ },
+ "2": {
+  "uk": "Кільце кальмара",
+  "en": "Squid ring",
+  "hu": "Tintahal karika"
+ },
+ "3": {
+  "uk": "Перуанський кальмар пласт",
+  "en": "Peruvian squid slab",
+  "hu": "Perui tintahal lap"
+ },
+ "4": {
+  "uk": "Перуанський кальмар смуга",
+  "en": "Peruvian squid strip",
+  "hu": "Perui tintahal csík"
+ },
+ "5": {
+  "uk": "Пласт кальмара зі смаком краба \"Хот тейст\"",
+  "en": "Crab-flavoured squid slab \"Khot Teist\"",
+  "hu": "Rák ízű tintahal lap \"Khot Teist\""
+ },
+ "6": {
+  "uk": "Стружка кальмара біла",
+  "en": "White squid shavings",
+  "hu": "Fehér tintahal forgács"
+ },
+ "7": {
+  "uk": "Стружка кальмара зі смаком краба",
+  "en": "Crab-flavoured squid shavings",
+  "hu": "Rák ízű tintahal forgács"
+ },
+ "8": {
+  "uk": "Анчоус",
+  "en": "Anchovy",
+  "hu": "Szardella"
+ },
+ "9": {
+  "uk": "Восьминіг (п'ятачки)",
+  "en": "Octopus (small pieces)",
+  "hu": "Polip (kis darabok)"
+ },
+ "10": {
+  "uk": "Восьминіг (п'ятачки) з крабом",
+  "en": "Octopus (small pieces) with crab",
+  "hu": "Polip (kis darabok) rákkal"
+ },
+ "11": {
+  "uk": "Голд-фіш (луна)",
+  "en": "Gold-fish (moonfish)",
+  "hu": "Gold-fish (holdhal)"
+ },
+ "12": {
+  "uk": "Камбала сушена",
+  "en": "Dried flounder",
+  "hu": "Szárított lepényhal"
+ },
+ "13": {
+  "uk": "Судак патраний",
+  "en": "Gutted pike-perch",
+  "hu": "Kibelezett süllő"
+ },
+ "14": {
+  "uk": "М'ясо креветки",
+  "en": "Shrimp meat",
+  "hu": "Garnélarák hús"
+ },
+ "15": {
+  "uk": "Мідії сушені",
+  "en": "Dried mussels",
+  "hu": "Szárított feketekagyló"
+ },
+ "16": {
+  "uk": "Охотський посол (філе путасу)",
+  "en": "Okhotsky posol (blue whiting fillet)",
+  "hu": "Okhotszki poszol (kék tőkehal filé)"
+ },
+ "17": {
+  "uk": "Охотський посол (філе путасу) з перцем",
+  "en": "Okhotsky posol (blue whiting fillet) with pepper",
+  "hu": "Okhotszki poszol (kék tőkehal filé) borssal"
+ },
+ "18": {
+  "uk": "Тригла (звіздар)",
+  "en": "Trigla (zvizdar)",
+  "hu": "Trigla (zvizdar)"
+ },
+ "19": {
+  "uk": "Тріска",
+  "en": "Cod",
+  "hu": "Tőkehal"
+ },
+ "20": {
+  "uk": "Тріска з перцем",
+  "en": "Cod with pepper",
+  "hu": "Tőkehal borssal"
+ },
+ "21": {
+  "uk": "Тунець",
+  "en": "Tuna",
+  "hu": "Tonhal"
+ },
+ "22": {
+  "uk": "Тунець з перцем",
+  "en": "Tuna with pepper",
+  "hu": "Tonhal borssal"
+ },
+ "23": {
+  "uk": "Янтарна з перцем",
+  "en": "Yantarna with pepper",
+  "hu": "Yantarna borssal"
+ },
+ "24": {
+  "uk": "Ікра корюшки",
+  "en": "Smelt roe",
+  "hu": "Viaszlazac ikra"
+ },
+ "25": {
+  "uk": "Ікра тарані паличка",
+  "en": "Roach roe stick",
+  "hu": "Bodorka ikra rúd"
+ },
+ "26": {
+  "uk": "Ікра тарані ястик",
+  "en": "Roach roe in skein (yastyk)",
+  "hu": "Bodorka ikra tasakban (yastyk)"
+ },
+ "27": {
+  "uk": "Міні-салями",
+  "en": "Mini salami",
+  "hu": "Mini szalámi"
+ },
+ "28": {
+  "uk": "Закарпатські Spicy",
+  "en": "Transcarpathian Spicy",
+  "hu": "Kárpátaljai Spicy"
+ },
+ "29": {
+  "uk": "Закарпатські Parmesano",
+  "en": "Transcarpathian Parmesano",
+  "hu": "Kárpátaljai Parmesano"
+ },
+ "30": {
+  "uk": "Закарпатські Кабаноси",
+  "en": "Transcarpathian Kabanosy",
+  "hu": "Kárpátaljai Kabanosy"
+ },
+ "31": {
+  "uk": "Пікколіні (уп.100 г)",
+  "en": "Piccolini (pack 100 g)",
+  "hu": "Piccolini (csomag 100 g)"
+ },
+ "32": {
+  "uk": "Арахіс \"Лускунчик\" (сир,сметана-зелень,краб,курка-гриль)",
+  "en": "Peanuts \"Luskunchyk\" (cheese, sour cream and herbs, crab, grilled chicken)",
+  "hu": "Földimogyoró \"Luskunchyk\" (sajt, tejföl és zöldfűszerek, rák, grillezett csirke)"
+ },
+ "33": {
+  "uk": "Арахіс (мед-паприка,холодець та хрін)",
+  "en": "Peanuts (honey-paprika, aspic and horseradish)",
+  "hu": "Földimogyoró (méz-paprika, kocsonya és torma)"
+ },
+ "34": {
+  "uk": "Кранч \"Лускунчик\"",
+  "en": "Crunch \"Luskunchyk\"",
+  "hu": "Crunch \"Luskunchyk\""
+ },
+ "35": {
+  "uk": "Кріпсі",
+  "en": "Kripsy",
+  "hu": "Kripsy"
+ },
+ "36": {
+  "uk": "Фісташка Каліфорнія",
+  "en": "California pistachios",
+  "hu": "Kaliforniai pisztácia"
+ },
+ "37": {
+  "uk": "Сир косичка копчена/біла 125 г",
+  "en": "Braided cheese, smoked/white 125 g",
+  "hu": "Fonott sajt, füstölt/fehér 125 g"
+ },
+ "38": {
+  "uk": "Сир кульки моцарелла (уп.130 г) Білий,копчений,паприка,васабі,італійські трави",
+  "en": "Mozzarella cheese balls (pack 130 g) White, smoked, paprika, wasabi, Italian herbs",
+  "hu": "Mozzarella sajtgolyók (csomag 130 g) Fehér, füstölt, paprika, wasabi, olasz fűszerek"
+ },
+ "39": {
+  "uk": "Сир паличка копчений (+-140г уп)",
+  "en": "Smoked cheese stick (+-140 g pack)",
+  "hu": "Füstölt sajtrúd (+-140 g csomag)"
+ },
+ "40": {
+  "uk": "Сир соломка біла",
+  "en": "White cheese straws",
+  "hu": "Fehér sajtrudacskák"
+ },
+ "41": {
+  "uk": "Сир соломка (часник,бекон,креветка та кріп,цибуля та сметана)",
+  "en": "Cheese straws (garlic, bacon, shrimp and dill, onion and sour cream)",
+  "hu": "Sajtrudacskák (fokhagyma, bacon, garnélarák és kapor, hagyma és tejföl)"
+ },
+ "42": {
+  "uk": "Сир ваговий \"Чечель\"",
+  "en": "\"Chechel\" cheese by weight",
+  "hu": "Kimért sajt \"Chechel\""
+ },
+ "43": {
+  "uk": "Сир соломка копчена",
+  "en": "Smoked cheese straws",
+  "hu": "Füstölt sajtrudacskák"
+ },
+ "44": {
+  "uk": "Сирні кульки з печі",
+  "en": "Baked cheese balls",
+  "hu": "Kemencés sajtgolyók"
+ },
+ "45": {
+  "uk": "Сирні кульки сушені",
+  "en": "Dried cheese balls",
+  "hu": "Szárított sajtgolyók"
+ },
+ "46": {
+  "uk": "Грінки Полтавські хвилясті (томат-базилік,сметана з зеленню,гриби,хрін,копчений лосось,часник,сир)",
+  "en": "Poltava wavy croutons (tomato-basil, sour cream with herbs, mushrooms, horseradish, smoked salmon, garlic, cheese)",
+  "hu": "Poltavai hullámos kruton (paradicsom-bazsalikom, tejföl zöldfűszerekkel, gomba, torma, füstölt lazac, fokhagyma, sajt)"
+ },
+ "47": {
+  "uk": "Грінки Фірмові (уп.100 г)",
+  "en": "House croutons (pack 100 g)",
+  "hu": "Saját márkás kruton (csomag 100 g)"
+ },
+ "48": {
+  "uk": "Чіпси вагові (сир/бекон/паприка/зелень/курка)",
+  "en": "Chips by weight (cheese/bacon/paprika/herbs/chicken)",
+  "hu": "Kimért chips (sajt/bacon/paprika/zöldfűszerek/csirke)"
+ },
+ "49": {
+  "uk": "Джерки курячі в’ялені (уп.100 г) часник/теріякі/гострі",
+  "en": "Cured chicken jerky (pack 100 g) garlic/teriyaki/spicy",
+  "hu": "Érlelt-szárított csirke jerky (csomag 100 g) fokhagyma/teriyaki/csípős"
+ },
+ "50": {
+  "uk": "Джерки курячі в’ялені (часник/теріякі/гострі)",
+  "en": "Cured chicken jerky (garlic/teriyaki/spicy)",
+  "hu": "Érlelt-szárított csirke jerky (fokhagyma/teriyaki/csípős)"
+ },
+ "51": {
+  "uk": "Снеки курячі вагові (крильця бафало/курка гриль/копчена паприка)",
+  "en": "Chicken snacks by weight (buffalo wings/grilled chicken/smoked paprika)",
+  "hu": "Kimért csirke snack (buffalo szárnyak/grillezett csirke/füstölt paprika)"
+ },
+ "52": {
+  "uk": "Чіпси сушені курячі (часник/паприка/на вишні)",
+  "en": "Dried chicken chips (garlic/paprika/cherry-wood smoked)",
+  "hu": "Szárított csirke chips (fokhagyma/paprika/cseresznyefán füstölt)"
+ },
+ "53": {
+  "uk": "Вуха свинні вагові РІКУН (уп.+-200г) класичні/гострі",
+  "en": "Pork ears by weight RIKUN (pack +-200 g) classic/spicy",
+  "hu": "Kimért sertésfülek RIKUN (csomag +-200 g) klasszikus/csípős"
+ },
+ "54": {
+  "uk": "Махан \"Макіївський\" (курка/конина) нарізка (уп.100 г)",
+  "en": "Makhan \"Makiivskyi\" (chicken/horse meat), sliced (pack 100 g)",
+  "hu": "Makhan \"Makiivskyi\" (csirke/lóhús), szeletelt (csomag 100 g)"
+ },
+ "55": {
+  "uk": "Асорті до пива курочка, свинина, яловичина",
+  "en": "Beer assortment: chicken, pork, beef",
+  "hu": "Sörkorcsolya válogatás: csirke, sertés, marha"
+ },
+ "56": {
+  "uk": "Ікра лососева форелі \"LEMBERG\" 200г.",
+  "en": "Trout salmon roe \"LEMBERG\" 200 g.",
+  "hu": "Pisztráng lazacikra \"LEMBERG\" 200 g."
+ },
+ "57": {
+  "uk": "Ікра лососева кижуча \"LEMBERG\" 250г.",
+  "en": "Coho salmon roe \"LEMBERG\" 250 g.",
+  "hu": "Ezüstlazac ikra \"LEMBERG\" 250 g."
+ },
+ "58": {
+  "uk": "Ікра лососева форелі \"LEMBERG\" 400г.",
+  "en": "Trout salmon roe \"LEMBERG\" 400 g.",
+  "hu": "Pisztráng lazacikra \"LEMBERG\" 400 g."
+ },
+ "59": {
+  "uk": "Ікра лососева горбуші \"LEMBERG\" 120 г.",
+  "en": "Pink salmon roe \"LEMBERG\" 120 g.",
+  "hu": "Gorbusalazac ikra \"LEMBERG\" 120 g."
+ },
+ "60": {
+  "uk": "Ікра лососева горбуші \"LEMBERG\" 250г.",
+  "en": "Pink salmon roe \"LEMBERG\" 250 g.",
+  "hu": "Gorbusalazac ikra \"LEMBERG\" 250 g."
+ },
+ "61": {
+  "uk": "Щуча ікра, 100 грамів",
+  "en": "Pike roe, 100 g",
+  "hu": "Csuka ikra, 100 g"
+ },
+ "62": {
+  "uk": "Ікра лососева горбуші \"LEMBERG\" 500г.",
+  "en": "Pink salmon roe \"LEMBERG\" 500 g.",
+  "hu": "Gorbusalazac ikra \"LEMBERG\" 500 g."
+ },
+ "63": {
+  "uk": "Чорна ікра сибірського осетра, 50 грамів, Lemberg.",
+  "en": "Black caviar of Siberian sturgeon, 50 g, Lemberg.",
+  "hu": "Szibériai tokhal fekete ikra, 50 g, Lemberg."
+ },
+ "64": {
+  "uk": "Ікра лососева форелі \"LEMBERG\" 50г.",
+  "en": "Trout salmon roe \"LEMBERG\" 50 g.",
+  "hu": "Pisztráng lazacikra \"LEMBERG\" 50 g."
+ },
+ "65": {
+  "uk": "Лящ з ікрою в’ялений (+-0,5 кг)",
+  "en": "Cured bream with roe (+-0,5 kg)",
+  "hu": "Érlelt-szárított dévérkeszeg ikrával (+-0,5 kg)"
+ },
+ "66": {
+  "uk": "Лящ з ікрою холодного копчення (+-0,5 кг)",
+  "en": "Cold-smoked bream with roe (+-0,5 kg)",
+  "hu": "Hidegen füstölt dévérkeszeg ikrával (+-0,5 kg)"
+ },
+ "67": {
+  "uk": "Сьомга слабо-солена авторська (уп.425 г)",
+  "en": "Signature lightly salted Atlantic salmon (pack 425 g)",
+  "hu": "Enyhén sózott atlanti lazac, saját recept (csomag 425 g)"
+ },
+ "68": {
+  "uk": "Тунець слабо-солений стейки (уп.500 г)",
+  "en": "Lightly salted tuna steaks (pack 500 g)",
+  "hu": "Enyhén sózott tonhal steak (csomag 500 g)"
+ },
+ "69": {
+  "uk": "Мацик з пармезаном  350 г",
+  "en": "Matsyk with Parmesan 350 g",
+  "hu": "Matsyk parmezánnal 350 g"
+ },
+ "70": {
+  "uk": "Телятина с/в в спеціях  380 г",
+  "en": "Dry-cured veal in spices 380 g",
+  "hu": "Szárazon érlelt borjúhús fűszerekben 380 g"
+ },
+ "71": {
+  "uk": "Італійська Кампаньоло (італійський мацик) 720 г",
+  "en": "Italian Campagnolo (Italian matsyk) 720 g",
+  "hu": "Olasz Campagnolo (olasz matsyk) 720 g"
+ },
+ "72": {
+  "uk": "Італійська Кампаньоло (італійський мацик) 360 г",
+  "en": "Italian Campagnolo (Italian matsyk) 360 g",
+  "hu": "Olasz Campagnolo (olasz matsyk) 360 g"
+ },
+ "73": {
+  "uk": "Прошуто Salumeo (Італія)  380 г",
+  "en": "Prosciutto Salumeo (Italy) 380 g",
+  "hu": "Prosciutto Salumeo (Olaszország) 380 g"
+ },
+ "74": {
+  "uk": "Філе качки з журавлиною та сиром ~800 г",
+  "en": "Duck fillet with cranberry and cheese ~800 g",
+  "hu": "Kacsafilé tőzegáfonyával és sajttal ~800 g"
+ },
+ "75": {
+  "uk": "М'ясо перепілки зі шпинатом  500 г",
+  "en": "Quail meat with spinach 500 g",
+  "hu": "Fürjhús spenóttal 500 g"
+ },
+ "76": {
+  "uk": "М'ясо кролика  800 г",
+  "en": "Rabbit meat 800 g",
+  "hu": "Nyúlhús 800 g"
+ },
+ "77": {
+  "uk": "Мацик з телятини (половинка)  ~360 г",
+  "en": "Veal matsyk (half) ~360 g",
+  "hu": "Borjú matsyk (fél) ~360 g"
+ },
+ "78": {
+  "uk": "Пармезан, витримка 40 місяців  145 г",
+  "en": "Parmesan, aged 40 months 145 g",
+  "hu": "Parmezán, 40 hónapos érlelés 145 g"
+ },
+ "79": {
+  "uk": "Сир Machelle з тропічними фруктами  165 г",
+  "en": "Machelle cheese with tropical fruit 165 g",
+  "hu": "Machelle sajt trópusi gyümölcsökkel 165 g"
+ },
+ "80": {
+  "uk": "Чеддер, слайси  170 г",
+  "en": "Cheddar, slices 170 g",
+  "hu": "Cheddar, szeletek 170 g"
+ },
+ "81": {
+  "uk": "Сир манго-апельсин / імбир  150 г",
+  "en": "Mango-orange / ginger cheese 150 g",
+  "hu": "Mangó-narancs / gyömbér sajt 150 g"
+ },
+ "82": {
+  "uk": "Золотий Дорблю  140 г",
+  "en": "Golden Dorblu 140 g",
+  "hu": "Arany Dorblu 140 g"
+ },
+ "83": {
+  "uk": "Карамельний сир  125 г",
+  "en": "Caramel cheese 125 g",
+  "hu": "Karamell sajt 125 g"
+ },
+ "84": {
+  "uk": "Брі з пліснявою  150 г",
+  "en": "Brie with mold 150 g",
+  "hu": "Penészes brie 150 g"
+ },
+ "85": {
+  "uk": "Сир з журавлиною  150 г",
+  "en": "Cheese with cranberry 150 g",
+  "hu": "Sajt tőzegáfonyával 150 g"
+ },
+ "86": {
+  "uk": "Сир 1000 днів витримки  200 г",
+  "en": "Cheese aged for 1000 days 200 g",
+  "hu": "1000 napig érlelt sajt 200 g"
+ },
+ "87": {
+  "uk": "Сир Дорблю  180 г",
+  "en": "Dorblu cheese 180 g",
+  "hu": "Dorblu sajt 180 g"
+ },
+ "88": {
+  "uk": "Сир Брі  150 г",
+  "en": "Brie cheese 150 g",
+  "hu": "Brie sajt 150 g"
+ },
+ "89": {
+  "uk": "Сир із трюфелем  150 г",
+  "en": "Cheese with truffle 150 g",
+  "hu": "Sajt szarvasgombával 150 g"
+ },
+ "90": {
+  "uk": "Бастурман (телятина)  365 г",
+  "en": "Basturman (veal) 365 g",
+  "hu": "Basturman (borjúhús) 365 g"
+ },
+ "91": {
+  "uk": "Індичка з чорницею  300 г",
+  "en": "Turkey with blueberry 300 g",
+  "hu": "Pulyka áfonyával 300 g"
+ },
+ "92": {
+  "uk": "Заєць з фісташкою  310 г",
+  "en": "Hare with pistachio 310 g",
+  "hu": "Mezei nyúl pisztáciával 310 g"
+ },
+ "93": {
+  "uk": "Оленина з вишнею  280 г",
+  "en": "Venison with sour cherry 280 g",
+  "hu": "Szarvashús meggyel 280 g"
+ },
+ "94": {
+  "uk": "Фует з гарбузовим насінням  300 г",
+  "en": "Fuet with pumpkin seeds 300 g",
+  "hu": "Fuet tökmaggal 300 g"
+ },
+ "95": {
+  "uk": "Італійська салямі з кавою/оливкою/вишнею  300 г",
+  "en": "Italian salami with coffee/olive/sour cherry 300 g",
+  "hu": "Olasz szalámi kávéval/olívabogyóval/meggyel 300 g"
+ },
+ "96": {
+  "uk": "Кабан з фундуком  260 г",
+  "en": "Wild boar with hazelnut 260 g",
+  "hu": "Vaddisznó mogyoróval 260 g"
+ },
+ "97": {
+  "uk": "Фует з ромом/трюфелем  200 г",
+  "en": "Fuet with rum/truffle 200 g",
+  "hu": "Fuet rummal/szarvasgombával 200 g"
+ },
+ "98": {
+  "uk": "Косуля з журавлиною  270 г",
+  "en": "Roe deer with cranberry 270 g",
+  "hu": "Őzhús vörös áfonyával 270 g"
+ },
+ "99": {
+  "uk": "Кролик з вишнею  280 г",
+  "en": "Rabbit with sour cherry 280 g",
+  "hu": "Nyúl meggyel 280 g"
+ },
+ "100": {
+  "uk": "Махан по-татарськи  400 г",
+  "en": "Tatar-style makhan 400 g",
+  "hu": "Tatár stílusú makhan 400 g"
+ },
+ "101": {
+  "uk": "Цукерки «Київ вечірній» 176 г",
+  "en": "Candies \"Kyiv Vechirnii\" 176 g",
+  "hu": "Édesség \"Kyiv Vechirnii\" 176 g"
+ },
+ "102": {
+  "uk": "Ромова баба 460 г",
+  "en": "Rum baba 460 g",
+  "hu": "Rumos baba 460 g"
+ },
+ "103": {
+  "uk": "Мармелад тришаровий зі смаком абрикоса та груші 500 г",
+  "en": "Three-layer fruit jelly with apricot and pear flavour 500 g",
+  "hu": "Háromrétegű gyümölcszselé sárgabarack- és körteízzel 500 g"
+ },
+ "104": {
+  "uk": "Мармелад «Манго пряна карамель» 500 г",
+  "en": "Fruit jelly \"Mango Spicy Caramel\" 500 g",
+  "hu": "Gyümölcszselé \"Mangó fűszeres karamell\" 500 g"
+ },
+ "105": {
+  "uk": "Цукерки «Стріла Подільська» 200 г",
+  "en": "Candies \"Strila Podilska\" 200 g",
+  "hu": "Édesség \"Strila Podilska\" 200 g"
+ },
+ "106": {
+  "uk": "Цукерки «Червоний мак» 500 г",
+  "en": "Candies \"Chervonyi Mak\" 500 g",
+  "hu": "Édesség \"Chervonyi Mak\" 500 g"
+ },
+ "107": {
+  "uk": "Цукерки «Ромашка» 500 г",
+  "en": "Candies \"Romashka\" 500 g",
+  "hu": "Édesség \"Romashka\" 500 g"
+ },
+ "108": {
+  "uk": "Цукерки «Ліщина» 500 г",
+  "en": "Candies \"Lishchyna\" 500 g",
+  "hu": "Édesség \"Lishchyna\" 500 g"
+ },
+ "109": {
+  "uk": "Желейні цукерки «Шалена бджілка Фрутті» 500 г",
+  "en": "Jelly candies \"Shalena Bdzhilka Frutti\" 500 g",
+  "hu": "Zselés édesség \"Shalena Bdzhilka Frutti\" 500 g"
+ },
+ "110": {
+  "uk": "Цукерки «Чорнослив у шоколадній глазурі» 500 г",
+  "en": "Candies \"Prunes in chocolate glaze\" 500 g",
+  "hu": "Édesség \"Aszalt szilva csokoládémázban\" 500 g"
+ },
+ "111": {
+  "uk": "Мармелад «Дольки» (апельсиновий та лимонний)",
+  "en": "Fruit jelly \"Dolky\" (orange and lemon)",
+  "hu": "Gyümölcszselé \"Dolky\" (narancs és citrom)"
+ },
+ "112": {
+  "uk": "Молоко згущене Іриска варене 370 г",
+  "en": "Boiled condensed milk \"Iryska\" 370 g",
+  "hu": "Főtt sűrített tej \"Iryska\" 370 g"
+ },
+ "113": {
+  "uk": "Молоко згущене 440 г",
+  "en": "Condensed milk 440 g",
+  "hu": "Sűrített tej 440 g"
+ },
+ "114": {
+  "uk": "Коул-Слоу (відро 1л)",
+  "en": "Coleslaw (1 l bucket)",
+  "hu": "Coleslaw (1 l vödör)"
+ },
+ "115": {
+  "uk": "Парадички по закарпатськи (відро 1л)",
+  "en": "Zakarpattia-style tomatoes (1 l bucket)",
+  "hu": "Kárpátaljai paradicsom (1 l vödör)"
+ },
+ "116": {
+  "uk": "Помідор Брісколіно бочковий (відро 1л)",
+  "en": "Barrel Briscolino tomato (1 l bucket)",
+  "hu": "Hordós Briscolino paradicsom (1 l vödör)"
+ },
+ "117": {
+  "uk": "Морква по-корейськи (відро 1л)",
+  "en": "Korean-style carrots (1 l bucket)",
+  "hu": "Koreai sárgarépa (1 l vödör)"
+ },
+ "118": {
+  "uk": "Бочковий корнішон (відро 1л)",
+  "en": "Barrel cornichon (1 l bucket)",
+  "hu": "Hordós apró uborka (1 l vödör)"
+ },
+ "119": {
+  "uk": "Часник квашений (банка ПЕТ 0,6л)",
+  "en": "Pickled garlic (PET jar 0.6 l)",
+  "hu": "Savanyított fokhagyma (0,6 l PET edény)"
+ },
+ "120": {
+  "uk": "Гірчиця «Щедро» «Медова» д/п, 120г",
+  "en": "Mustard \"Shchedro\" \"Honey\" pouch, 120 g",
+  "hu": "Mustár \"Shchedro\" \"Mézes\" tasak, 120 g"
+ },
+ "121": {
+  "uk": "Гірчиця «Торчин» «Діжонська», 230г",
+  "en": "Mustard \"Torchyn\" \"Dijon\", 230 g",
+  "hu": "Mustár \"Torchyn\" \"Dijoni\", 230 g"
+ },
+ "122": {
+  "uk": "Гірчиця «Торчин» «Міцна» д/п, 130г",
+  "en": "Mustard \"Torchyn\" \"Strong\" pouch, 130 g",
+  "hu": "Mustár \"Torchyn\" \"Erős\" tasak, 130 g"
+ },
+ "123": {
+  "uk": "Соус Щедро Ягідний, 180г",
+  "en": "Shchedro Berry sauce, 180 g",
+  "hu": "Shchedro Bogyós szósz, 180 g"
+ },
+ "124": {
+  "uk": "Аджика Верес Пікантна апетитна д/п, 130г",
+  "en": "Veres Adjika Piquant Appetizing pouch, 130 g",
+  "hu": "Veres Adjika Pikáns étvágygerjesztő tasak, 130 g"
+ },
+ "125": {
+  "uk": "Кетчуп Торчин Теріякі солодкий пастеризований, 200г",
+  "en": "Torchyn Teriyaki sweet pasteurized ketchup, 200 g",
+  "hu": "Torchyn Teriyaki édes pasztőrözött ketchup, 200 g"
+ },
+ "126": {
+  "uk": "Соус Щедро Цезар із зернами білої гірчиці та часником, 180г",
+  "en": "Shchedro Caesar sauce with white mustard seeds and garlic, 180 g",
+  "hu": "Shchedro Caesar szósz fehér mustármaggal és fokhagymával, 180 g"
+ },
+ "127": {
+  "uk": "Майонез «Королівський смак» «Королівський» 67%, 500г",
+  "en": "Mayonnaise \"Korolivskyi Smak\" \"Royal\" 67%, 500 g",
+  "hu": "Majonéz \"Korolivskyi Smak\" \"Királyi\" 67%, 500 g"
+ },
+ "128": {
+  "uk": "Майонез Торчин Європейський 72% д/п, 500г",
+  "en": "Torchyn European mayonnaise 72% pouch, 500 g",
+  "hu": "Torchyn Európai majonéz 72% tasak, 500 g"
+ },
+ "129": {
+  "uk": "Майонез «Щедро» «Золотий» 50% д/п, 300г",
+  "en": "Mayonnaise \"Shchedro\" \"Golden\" 50% pouch, 300 g",
+  "hu": "Majonéz \"Shchedro\" \"Arany\" 50% tasak, 300 g"
+ },
+ "130": {
+  "uk": "Хрін «Верес» «Український», 130г",
+  "en": "Horseradish \"Veres\" \"Ukrainian\", 130 g",
+  "hu": "Torma \"Veres\" \"Ukrán\", 130 g"
+ },
+ "131": {
+  "uk": "Баклажани з чорносливом 470 г",
+  "en": "Eggplants with prunes 470 g",
+  "hu": "Padlizsán aszalt szilvával 470 g"
+ },
+ "132": {
+  "uk": "Ікра кабачкова 450 г",
+  "en": "Zucchini caviar 450 g",
+  "hu": "Cukkiniikra 450 g"
+ },
+ "133": {
+  "uk": "Борщ по-українськи 450 г",
+  "en": "Ukrainian-style borscht 450 g",
+  "hu": "Ukrán borscs 450 g"
+ },
+ "134": {
+  "uk": "Розсольник 450 г",
+  "en": "Rassolnik 450 g",
+  "hu": "Rasszolnyik 450 g"
+ },
+ "135": {
+  "uk": "Рататуй 450 г",
+  "en": "Ratatouille 450 g",
+  "hu": "Ratatouille 450 g"
+ },
+ "136": {
+  "uk": "Топлене масло Гхі 500 мл",
+  "en": "Ghee clarified butter 500 ml",
+  "hu": "Ghi tisztított vaj 500 ml"
+ },
+ "137": {
+  "uk": "Халва соняшникова Жайвір арахіс+мигдаль+фундук, зі стевією 160 г",
+  "en": "Zhaivir sunflower halva peanut+almond+hazelnut, with stevia 160 g",
+  "hu": "Zhaivir napraforgó halva földimogyoró+mandula+mogyoró, sztíviával 160 g"
+ },
+ "138": {
+  "uk": "Халва Жайвір соняшникова цукрова класична 160 г",
+  "en": "Zhaivir sunflower halva classic sugar 160 g",
+  "hu": "Zhaivir napraforgó halva klasszikus cukros 160 g"
+ },
+ "139": {
+  "uk": "Халва Жайвір соняшникова Фруктовий мікс 160 г",
+  "en": "Zhaivir sunflower halva Fruit Mix 160 g",
+  "hu": "Zhaivir napraforgó halva Gyümölcsmix 160 g"
+ },
+ "140": {
+  "uk": "Акацієвий мед 0,5 л",
+  "en": "Acacia honey 0.5 l",
+  "hu": "Akácméz 0,5 l"
+ },
+ "141": {
+  "uk": "Гречаний мед 0,5 л",
+  "en": "Buckwheat honey 0.5 l",
+  "hu": "Hajdinaméz 0,5 l"
+ },
+ "142": {
+  "uk": "Ріпаковий мед 0,5 л",
+  "en": "Rapeseed honey 0.5 l",
+  "hu": "Repceméz 0,5 l"
+ },
+ "143": {
+  "uk": "Липовий мед 0,5 л",
+  "en": "Linden honey 0.5 l",
+  "hu": "Hársméz 0,5 l"
+ },
+ "144": {
+  "uk": "Квітковий мед 0,5 л",
+  "en": "Flower honey 0.5 l",
+  "hu": "Virágméz 0,5 l"
+ },
+ "145": {
+  "uk": "Коріандровий мед 0,5 л",
+  "en": "Coriander honey 0.5 l",
+  "hu": "Korianderméz 0,5 l"
+ },
+ "146": {
+  "uk": "Лісовій мед 0,5 л",
+  "en": "Forest honey 0.5 l",
+  "hu": "Erdei méz 0,5 l"
+ },
+ "147": {
+  "uk": "Лісовій мед 0,5 л",
+  "en": "Forest honey 0.5 l",
+  "hu": "Erdei méz 0,5 l"
+ },
+ "148": {
+  "uk": "Печінка тріски у власному соку LEMBERG 115 г",
+  "en": "Cod liver in own juice LEMBERG 115 g",
+  "hu": "Tőkehalmáj saját levében LEMBERG 115 g"
+ },
+ "149": {
+  "uk": "Ікра лососева гогбуші ALASKA GOLD 140 г",
+  "en": "Pink salmon roe ALASKA GOLD 140 g",
+  "hu": "Rózsaszín lazac ikra ALASKA GOLD 140 g"
+ },
+ "150": {
+  "uk": "Соус барбекю Торчин",
+  "en": "Torchyn barbecue sauce",
+  "hu": "Torchyn barbecue szósz"
+ },
+ "151": {
+  "uk": "Чай чорний та зелений Lovare 1001 Ніч 100 г (50 шт. х 2 г)",
+  "en": "Black and green tea Lovare 1001 Nights 100 g (50 pcs x 2 g)",
+  "hu": "Fekete és zöld tea Lovare 1001 Éjszaka 100 g (50 db x 2 g)"
+ },
+ "152": {
+  "uk": "Чай чорний та зелений Lovare 1001 Ніч 100 г (50 шт. х 2 г)",
+  "en": "Black and green tea Lovare 1001 Nights 100 g (50 pcs x 2 g)",
+  "hu": "Fekete és zöld tea Lovare 1001 Éjszaka 100 g (50 db x 2 g)"
+ },
+ "153": {
+  "uk": "Лосось смужки слабосолоні (обріз) у розсолі 1,3 кг",
+  "en": "Lightly salted salmon strips (trimmings) in brine 1.3 kg",
+  "hu": "Enyhén sózott lazaccsíkok (nyesedék) sós lében 1,3 kg"
+ },
+ "154": {
+  "uk": "Філе оселедця на шкірі, рулетики 1,3 кг",
+  "en": "Herring fillet on skin, rolls 1.3 kg",
+  "hu": "Bőrös heringfilé, tekercsek 1,3 kg"
+ },
+ "155": {
+  "uk": "Філе форелі, слабосолоне, ніжне 500 г",
+  "en": "Trout fillet, lightly salted, tender 500 g",
+  "hu": "Pisztrángfilé, enyhén sózott, omlós 500 g"
+ },
+ "156": {
+  "uk": "Медовий товстолоб (солоне з солодким) смакота",
+  "en": "Honey silver carp (salty with sweet) delicacy",
+  "hu": "Mézes busa (sós-édes) finomság"
+ },
+ "157": {
+  "uk": "Скумбрія холодного копчення, малосольна, жирна, димна (рибка +-400 г)",
+  "en": "Cold-smoked mackerel, lightly salted, fatty, smoky (fish +-400 g)",
+  "hu": "Hidegen füstölt makréla, enyhén sózott, zsíros, füstös (hal +-400 g)"
+ },
+ "158": {
+  "uk": "Оселедець малосольний, вічна класика (рибка +- 400 г)",
+  "en": "Lightly salted herring, timeless classic (fish +- 400 g)",
+  "hu": "Enyhén sózott hering, örök klasszikus (hal +- 400 g)"
+ },
+ "159": {
+  "uk": "Печінка тріски, ніжна бутербродна 500 г",
+  "en": "Cod liver, tender sandwich-style 500 g",
+  "hu": "Tőkehalmáj, omlós szendvicsre való 500 g"
+ },
+ "160": {
+  "uk": "Тарань літня, жирна, малосольна",
+  "en": "Summer taran, fatty, lightly salted",
+  "hu": "Nyári taran, zsíros, enyhén sózott"
+ },
+ "161": {
+  "uk": "Вомер холодного копчення, ніжний, димний",
+  "en": "Cold-smoked moonfish, tender, smoky",
+  "hu": "Hidegen füstölt holdhal, omlós, füstös"
+ },
+ "162": {
+  "uk": "Ікра лососева форелі 250 г (скло)",
+  "en": "Trout roe 250 g (glass)",
+  "hu": "Pisztrángikra 250 g (üveg)"
+ },
+ "163": {
+  "uk": "Молоко згущене Ічня 300 г",
+  "en": "Ichnia condensed milk 300 g",
+  "hu": "Ichnia sűrített tej 300 g"
+ },
+ "164": {
+  "uk": "Гірчиця  Верес українська міцна 120 г",
+  "en": "Veres Ukrainian strong mustard 120 g",
+  "hu": "Veres ukrán erős mustár 120 g"
+ },
+ "165": {
+  "uk": "Капуста традиційна ферментована (відро 1л)",
+  "en": "Traditional fermented cabbage (1 l bucket)",
+  "hu": "Hagyományos fermentált káposzta (1 l vödör)"
+ },
+ "166": {
+  "uk": "Цукерки Roshen Червоний мак 1 кг",
+  "en": "Roshen candies Chervonyi Mak 1 kg",
+  "hu": "Roshen édesség Chervonyi Mak 1 kg"
+ },
+ "167": {
+  "uk": "Цукерки Roshen Кара-Кум 1 кг",
+  "en": "Roshen candies Kara-Kum 1 kg",
+  "hu": "Roshen édesség Kara-Kum 1 kg"
+ },
+ "168": {
+  "uk": "Цукерки Roshen Mont Blanc з лісовим горіхом 1 кг",
+  "en": "Roshen candies Mont Blanc with hazelnut 1 kg",
+  "hu": "Roshen édesség Mont Blanc mogyoróval 1 kg"
+ },
+ "169": {
+  "uk": "Цукерки Roshen Ko-Ko Choco White 1 кг",
+  "en": "Roshen candies Ko-Ko Choco White 1 kg",
+  "hu": "Roshen édesség Ko-Ko Choco White 1 kg"
+ },
+ "170": {
+  "uk": "Ірис Roshen Minky Binky з желейною начинкою 1 кг",
+  "en": "Roshen toffee Minky Binky with jelly filling 1 kg",
+  "hu": "Roshen tejkaramella Minky Binky zselés töltelékkel 1 kg"
+ },
+ "171": {
+  "uk": "Карамель Roshen Coffeelike молочна з начинкою 1 кг",
+  "en": "Roshen Coffeelike milk caramel with filling 1 kg",
+  "hu": "Roshen Coffeelike tejes karamell töltelékkel 1 kg"
+ },
+ "172": {
+  "uk": "Ірис Roshen Milky Splash 150 г",
+  "en": "Roshen Milky Splash toffee 150 g",
+  "hu": "Roshen Milky Splash tejkaramell 150 g"
+ },
+ "173": {
+  "uk": "Цукерки Золотий Запас Кара-Кум 200 г",
+  "en": "Zolotyi Zapas Kara-Kum candies 200 g",
+  "hu": "Zolotyi Zapas Kara-Kum édesség 200 g"
+ },
+ "174": {
+  "uk": "Цукерки Золотий Запас Білочка 200 г",
+  "en": "Zolotyi Zapas Bilochka candies 200 g",
+  "hu": "Zolotyi Zapas Bilochka édesség 200 g"
+ },
+ "175": {
+  "uk": "Цукерки Світоч Стожари в темному шоколаді 196 г",
+  "en": "Svitoch Stozhary candies in dark chocolate 196 g",
+  "hu": "Svitoch Stozhary édesség étcsokoládéban 196 g"
+ },
+ "176": {
+  "uk": "Цукерки Chocco Via курага з волоським горіхом у глазурі 200 г",
+  "en": "Chocco Via dried apricot with walnut in glaze candies 200 g",
+  "hu": "Chocco Via aszalt sárgabarack dióval mázban édesség 200 g"
+ },
+ "177": {
+  "uk": "Мармелад Roshen тришаровий абрикос-груша 500 г",
+  "en": "Roshen three-layer apricot-pear marmalade 500 g",
+  "hu": "Roshen háromrétegű sárgabarack-körte marmelád 500 g"
+ },
+ "178": {
+  "uk": "Мармелад Roshen Манго-пряная карамель 500 г",
+  "en": "Roshen mango-spicy caramel marmalade 500 g",
+  "hu": "Roshen mangó-fűszeres karamell marmelád 500 g"
+ },
+ "179": {
+  "uk": "Желейні цукерки Roshen Шалена бджілка Фрутті 500 г",
+  "en": "Roshen Shalena bdzhilka Frutti jelly candies 500 g",
+  "hu": "Roshen Shalena bdzhilka Frutti zselés édesség 500 g"
+ },
+ "180": {
+  "uk": "Мармелад Roshen Дольки апельсин-лимон 500 г",
+  "en": "Roshen Dolky orange-lemon marmalade 500 g",
+  "hu": "Roshen Dolky narancs-citrom marmelád 500 g"
+ },
+ "181": {
+  "uk": "Сухарики Flint пшенично-житні зі смаком сиру 100 г",
+  "en": "Flint wheat-rye croutons cheese flavour 100 g",
+  "hu": "Flint búza-rozs pirított kenyérkocka sajt ízű 100 g"
+ },
+ "182": {
+  "uk": "Сухарики Flint пшенично-житні зі смаком сметани та зелені 60 г",
+  "en": "Flint wheat-rye croutons sour cream and herbs flavour 60 g",
+  "hu": "Flint búza-rozs pirított kenyérkocka tejföl és zöldfűszer ízű 60 g"
+ },
+ "183": {
+  "uk": "Сухарики Flint пшенично-житні зі смаком бекону 100 г",
+  "en": "Flint wheat-rye croutons bacon flavour 100 g",
+  "hu": "Flint búza-rozs pirított kenyérkocka szalonna ízű 100 g"
+ },
+ "184": {
+  "uk": "Сухарики Flint пшенично-житні зі смаком червоної ікри 100 г",
+  "en": "Flint wheat-rye croutons red roe flavour 100 g",
+  "hu": "Flint búza-rozs pirított kenyérkocka vörös ikra ízű 100 g"
+ },
+ "185": {
+  "uk": "Сухарики Flint пшенично-житні зі смаком краба 100 г",
+  "en": "Flint wheat-rye croutons crab flavour 100 g",
+  "hu": "Flint búza-rozs pirított kenyérkocka rák ízű 100 g"
+ },
+ "186": {
+  "uk": "Грінки Flint житні зі смаком баварських ковбасок 100 г",
+  "en": "Flint rye croutons Bavarian sausages flavour 100 g",
+  "hu": "Flint rozs pirított kenyérkocka bajor kolbász ízű 100 g"
+ },
+ "187": {
+  "uk": "Сухарики Flint Baguette зі смаком вершкового соусу із зеленню 100 г",
+  "en": "Flint Baguette croutons creamy sauce with herbs flavour 100 g",
+  "hu": "Flint Baguette pirított kenyérkocka tejszínes szósz zöldfűszerrel ízű 100 g"
+ },
+ "188": {
+  "uk": "Сухарики Flint Baguette зі смаком французького сиру 100 г",
+  "en": "Flint Baguette croutons French cheese flavour 100 g",
+  "hu": "Flint Baguette pirított kenyérkocka francia sajt ízű 100 g"
+ },
+ "189": {
+  "uk": "Грінки Flint Craft Bars зі смаком кабаносів та гірчиці 80 г",
+  "en": "Flint Craft Bars croutons kabanos and mustard flavour 80 g",
+  "hu": "Flint Craft Bars pirított kenyérkocka kabanos és mustár ízű 80 g"
+ },
+ "190": {
+  "uk": "Сухарики Flint Baguette морський коктейль із соусом тартар 65 г",
+  "en": "Flint Baguette croutons seafood cocktail with tartar sauce 65 g",
+  "hu": "Flint Baguette pirított kenyérkocka tengeri koktél tartármártással 65 g"
+ },
+ "191": {
+  "uk": "Ікра горбуші Lemberg PREMIUM 400 г",
+  "en": "Lemberg PREMIUM pink salmon roe 400 g",
+  "hu": "Lemberg PREMIUM gorbusa lazac ikra 400 g"
+ },
+ "192": {
+  "uk": "Ікра горбуші Lemberg ALASKA GOLD 250 г",
+  "en": "Lemberg ALASKA GOLD pink salmon roe 250 g",
+  "hu": "Lemberg ALASKA GOLD gorbusa lazac ikra 250 g"
+ },
+ "195": {
+  "uk": "Заправка томат-болгарський перець, 220 г",
+  "en": "Tomato and bell pepper dressing, 220 g",
+  "hu": "Paradicsom-kaliforniai paprika ízesítő, 220 g"
+ },
+ "196": {
+  "uk": "Анчоус морський, 36 г",
+  "en": "Sea anchovy, 36 g",
+  "hu": "Tengeri szardella, 36 g"
+ },
+ "197": {
+  "uk": "Ставрида жовта, 36 г",
+  "en": "Yellow horse mackerel, 36 g",
+  "hu": "Sárga fattyúmakréla, 36 g"
+ },
+ "198": {
+  "uk": "Кристал «Пиволюб» паприка, 20 г",
+  "en": "Crystal \"Pivolub\" paprika, 20 g",
+  "hu": "Crystal \"Pivolub\" paprika, 20 g"
+ },
+ "199": {
+  "uk": "Анчоус «Пиволюбов», 15 г",
+  "en": "Anchovy \"Pivolubov\", 15 g",
+  "hu": "Szardella \"Pivolubov\", 15 g"
+ },
+ "200": {
+  "uk": "Батончик Chik шоколадний, 200 г",
+  "en": "Chik chocolate bar, 200 g",
+  "hu": "Chik csokoládé szelet, 200 g"
+ },
+ "201": {
+  "uk": "Світоч Львівські трюфелі, 179 г",
+  "en": "Svitoch Lviv truffles, 179 g",
+  "hu": "Svitoch Lviv-i trüffel, 179 g"
+ },
+ "202": {
+  "uk": "Заправка томат-буряк, 220 г",
+  "en": "Tomato and beetroot dressing, 220 g",
+  "hu": "Paradicsom-cékla ízesítő, 220 g"
+ },
+ "203": {
+  "uk": "Кальмар морський сушений, 30 г",
+  "en": "Dried sea squid, 30 g",
+  "hu": "Szárított tengeri tintahal, 30 g"
+ },
+ "204": {
+  "uk": "Батончик Chik хрусткий, 180 г",
+  "en": "Chik crispy bar, 180 g",
+  "hu": "Chik ropogós szelet, 180 g"
+ },
+ "205": {
+  "uk": "Кальмар «Нептун» по-шанхайськи, 60 г",
+  "en": "Squid \"Neptun\" Shanghai style, 60 g",
+  "hu": "Tintahal \"Neptun\" sanghaji módra, 60 g"
+ },
+ "206": {
+  "uk": "Анчоус «До бочки», 100 г",
+  "en": "Anchovy \"Do bochky\", 100 g",
+  "hu": "Szardella \"Do bochky\", 100 g"
+ },
+ "207": {
+  "uk": "Гренки Flint, 100 г",
+  "en": "Flint croutons, 100 g",
+  "hu": "Flint pirított kenyérkocka, 100 g"
+ },
+ "208": {
+  "uk": "Ton Senti кава-ваніль, 99 г",
+  "en": "Ton Senti coffee-vanilla, 99 g",
+  "hu": "Ton Senti kávé-vanília, 99 g"
+ },
+ "209": {
+  "uk": "Millenium Gold Nuts, 150 г",
+  "en": "Millenium Gold Nuts, 150 g",
+  "hu": "Millenium Gold Nuts, 150 g"
+ },
+ "210": {
+  "uk": "Konti Золота лілія, 200 г",
+  "en": "Konti Zolota liliya, 200 g",
+  "hu": "Konti Zolota liliya, 200 g"
+ },
+ "211": {
+  "uk": "ZL BonBons хрусткі, 250 г",
+  "en": "ZL BonBons crispy, 250 g",
+  "hu": "ZL BonBons ropogós, 250 g"
+ },
+ "212": {
+  "uk": "Світ Автор чорний шоколад, 85 г",
+  "en": "Svit Avtor dark chocolate, 85 g",
+  "hu": "Svit Avtor étcsokoládé, 85 g"
+ },
+ "213": {
+  "uk": "Кальмар «Пиволюб» філе, 20 г",
+  "en": "Squid \"Pivolub\" fillet, 20 g",
+  "hu": "Tintahal \"Pivolub\" filé, 20 g"
+ },
+ "214": {
+  "uk": "Путасу сушена, 36 г",
+  "en": "Dried blue whiting, 36 g",
+  "hu": "Szárított kék puhatőkehal, 36 g"
+ },
+ "215": {
+  "uk": "Ікра лососева форелі Lemberg, 200 г",
+  "en": "Lemberg salmon trout roe, 200 g",
+  "hu": "Lemberg lazacpisztráng ikra, 200 g"
+ },
+ "216": {
+  "uk": "Ікра лососева форелі, 50 г",
+  "en": "Salmon trout roe, 50 g",
+  "hu": "Lazacpisztráng ikra, 50 g"
+ },
+ "217": {
+  "uk": "Ікра горбуші Standard, 120 г",
+  "en": "Standard pink salmon roe, 120 g",
+  "hu": "Standard gorbusa lazac ikra, 120 g"
+ },
+ "218": {
+  "uk": "Ікра лососева кижуча Lemberg, 250 г",
+  "en": "Lemberg coho salmon roe, 250 g",
+  "hu": "Lemberg ezüstlazac ikra, 250 g"
+ },
+ "219": {
+  "uk": "Ікра кета Lemberg, 400 г",
+  "en": "Lemberg chum salmon roe, 400 g",
+  "hu": "Lemberg keta lazac ikra, 400 g"
+ },
+ "220": {
+  "uk": "Перуанський кальмар смуга",
+  "en": "Peruvian squid strip",
+  "hu": "Perui tintahal csík"
+ },
+ "221": {
+  "uk": "Кільце кальмара",
+  "en": "Squid ring",
+  "hu": "Tintahal karika"
+ },
+ "222": {
+  "uk": "Міні-салямі",
+  "en": "Mini salami",
+  "hu": "Mini szalámi"
+ },
+ "223": {
+  "uk": "Сир косичка біла",
+  "en": "White braided cheese",
+  "hu": "Fehér fonott sajt"
+ },
+ "224": {
+  "uk": "Сир косичка копчена",
+  "en": "Smoked braided cheese",
+  "hu": "Füstölt fonott sajt"
+ },
+ "225": {
+  "uk": "Сир соломка копчена",
+  "en": "Smoked cheese sticks",
+  "hu": "Füstölt sajtrudacska"
+ },
+ "226": {
+  "uk": "Охотський посол",
+  "en": "Okhotsky posol",
+  "hu": "Okhotsky posol"
+ },
+ "227": {
+  "uk": "Охотський посол з перцем",
+  "en": "Okhotsky posol with pepper",
+  "hu": "Okhotsky posol borssal"
+ },
+ "228": {
+  "uk": "Тріска з перцем",
+  "en": "Cod with pepper",
+  "hu": "Tőkehal borssal"
+ },
+ "229": {
+  "uk": "Восьминіг «п’ятачки»",
+  "en": "Octopus suckers \"pyatachki\"",
+  "hu": "Polip tapadókorongok \"pyatachki\""
+ },
+ "230": {
+  "uk": "Пласт кальмара перуанський",
+  "en": "Peruvian squid slab",
+  "hu": "Perui tintahal lap"
+ },
+ "231": {
+  "uk": "Ікра лососева горбуші \"LEMBERG\" 250г.",
+  "en": "Pink salmon roe \"LEMBERG\" 250 g.",
+  "hu": "Gorbusa lazac ikra \"LEMBERG\" 250 g."
+ },
+ "232": {
+  "uk": "Коул-Слоу (відро 1л)",
+  "en": "Coleslaw (bucket 1 l)",
+  "hu": "Coleslaw (vödör 1 l)"
+ },
+ "233": {
+  "uk": "Морква по-корейськи (відро 1л)",
+  "en": "Korean-style carrots (bucket 1 l)",
+  "hu": "Koreai sárgarépa (vödör 1 l)"
+ },
+ "234": {
+  "uk": "Стружка кальмара зі смаком краба",
+  "en": "Squid shavings crab flavour",
+  "hu": "Tintahalforgács rák ízű"
+ },
+ "235": {
+  "uk": "Лящ з ікрою холодного копчення (+-1 кг)",
+  "en": "Cold-smoked bream with roe (+-1 kg)",
+  "hu": "Hidegen füstölt dévérkeszeg ikrával (+-1 kg)"
+ },
+ "236": {
+  "uk": "Ікра лососева форелі \"LEMBERG\" 400г.",
+  "en": "Salmon trout roe \"LEMBERG\" 400 g.",
+  "hu": "Lazacpisztráng ikra \"LEMBERG\" 400 g."
+ },
+ "237": {
+  "uk": "Печінка тріски, ніжна бутербродна 500 г",
+  "en": "Cod liver, tender for sandwiches 500 g",
+  "hu": "Tőkehalmáj, lágy szendvicsre 500 g"
+ },
+ "238": {
+  "uk": "Печінка тріски у власному соку LEMBERG 115 г",
+  "en": "Cod liver in its own juice LEMBERG 115 g",
+  "hu": "Tőkehalmáj saját levében LEMBERG 115 g"
+ },
+ "239": {
+  "uk": "Грінки Фірмові (уп.100 г)",
+  "en": "Firmovi croutons (pack 100 g)",
+  "hu": "Firmovi pirított kenyérkocka (csomag 100 g)"
+ },
+ "240": {
+  "uk": "Щуча ікра, 100 грамів",
+  "en": "Pike roe, 100 g",
+  "hu": "Csuka ikra, 100 g"
+ },
+ "241": {
+  "uk": "Чорна ікра сибірського осетра, 50 грамів, Lemberg.",
+  "en": "Black caviar of Siberian sturgeon, 50 g, Lemberg.",
+  "hu": "Szibériai tokhal fekete kaviár, 50 g, Lemberg."
+ },
+ "242": {
+  "uk": "Цукерки Zhytomyr Lasoshchi Bon Bliss хрусткі 250 г",
+  "en": "Zhytomyr Lasoshchi Bon Bliss crispy candies 250 g",
+  "hu": "Zhytomyr Lasoshchi Bon Bliss ropogós édesség 250 g"
+ },
+ "243": {
+  "uk": "Цукерки Золотий запас Кара-Кум 200 г",
+  "en": "Zolotyi zapas Kara-Kum candies 200 g",
+  "hu": "Zolotyi zapas Kara-Kum édesség 200 g"
+ },
+ "244": {
+  "uk": "Цукерки Золотий Вік халва соняшникова з арахісом 300 г",
+  "en": "Zolotyi Vik sunflower halva with peanuts candies 300 g",
+  "hu": "Zolotyi Vik napraforgó halva földimogyoróval édesség 300 g"
+ },
+ "245": {
+  "uk": "Цукерки E.Wedel «Пташине молоко з ванільним смаком» в чорному шоколаді 340 г",
+  "en": "E.Wedel \"Bird's milk with vanilla flavour\" in dark chocolate candies 340 g",
+  "hu": "E.Wedel \"Madártej vanília ízű\" étcsokoládéban édesség 340 g"
+ },
+ "246": {
+  "uk": "Цукерки Ravissant «Трюфель» зі смаком шоколаду 175 г",
+  "en": "Ravissant \"Truffle\" chocolate flavour candies 175 g",
+  "hu": "Ravissant \"Trüffel\" csokoládé ízű édesség 175 g"
+ },
+ "247": {
+  "uk": "Цукерки Світоч Зоряне сяйво 187 г",
+  "en": "Svitoch Zoryane syayvo candies 187 g",
+  "hu": "Svitoch Zoryane syayvo édesség 187 g"
+ },
+ "248": {
+  "uk": "Шоколад чорний «Світоч» «Авторський» екстра 85 г",
+  "en": "Dark chocolate \"Svitoch\" \"Avtorsky\" extra 85 g",
+  "hu": "Étcsokoládé \"Svitoch\" \"Avtorsky\" extra 85 g"
+ },
+ "249": {
+  "uk": "Зефір Toniya Ванільний аромат 450 г",
+  "en": "Toniya vanilla-flavoured zephyr (marshmallow) 450 g",
+  "hu": "Toniya vanília aromájú zefir 450 g"
+ },
+ "250": {
+  "uk": "Цукерки Konti «Золота лілія» 200 г",
+  "en": "Konti \"Zolota liliya\" candies 200 g",
+  "hu": "Konti \"Zolota liliya\" édesség 200 g"
+ },
+ "251": {
+  "uk": "Халва Жайвір соняшникова на фруктозі 58 г",
+  "en": "Zhaivir sunflower halva with fructose 58 g",
+  "hu": "Zhaivir napraforgó halva fruktózzal 58 g"
+ },
+ "252": {
+  "uk": "Філе оселедця класичне в олії 300 г",
+  "en": "Classic herring fillet in oil 300 g",
+  "hu": "Klasszikus heringfilé olajban 300 g"
+ },
+ "253": {
+  "uk": "Горбуша натуральна у власному соку LEMBERG 213 г",
+  "en": "Natural pink salmon in its own juice LEMBERG 213 g",
+  "hu": "Természetes gorbusa lazac saját levében LEMBERG 213 g"
+ },
+ "254": {
+  "uk": "Ікра тріски LEMBERG 100 г",
+  "en": "Cod roe LEMBERG 100 g",
+  "hu": "Tőkehal ikra LEMBERG 100 g"
+ },
+ "255": {
+  "uk": "Грінки Jokers житньо-пшеничні зі смаком томат пікантний 80 г",
+  "en": "Jokers rye-wheat croutons spicy tomato flavour 80 g",
+  "hu": "Jokers rozs-búza pirított kenyérkocka csípős paradicsom ízű 80 g"
+ },
+ "256": {
+  "uk": "Сухарики Yaw! багеті зі смаком томатів з травами 60 г",
+  "en": "Yaw! baguette croutons tomato with herbs flavour 60 g",
+  "hu": "Yaw! bagett pirított kenyérkocka paradicsom és fűszernövények ízű 60 g"
+ },
+ "257": {
+  "uk": "Крупа пшенична Holm's Premium ярова №2 800 г",
+  "en": "Holm's Premium spring wheat groats №2 800 g",
+  "hu": "Holm's Premium tavaszi búzadara №2 800 g"
+ }
+}
