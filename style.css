@@ -541,3 +541,50 @@ input::placeholder, textarea::placeholder {
 }
 .welcome h2 { color: #102a56; font-size: 21px; margin: 0 0 6px; }
 .welcome p { color: #5b6b84; font-size: 15px; line-height: 1.45; margin: 0; }
+
+/* ---------- Точки выдачи ---------- */
+.pickup-points {
+  max-width: 720px;
+  margin: 12px auto 4px;
+  padding: 0 4px;
+  text-align: center;
+}
+.pickup-points-label {
+  font-weight: 700;
+  color: #102a56;
+  margin-bottom: 8px;
+}
+.pickup-points-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+.pickup-point-btn {
+  border: 2px solid #dce6f3;
+  background: #ffffff;
+  color: #102a56;
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-size: 15px;
+  cursor: pointer;
+}
+.pickup-point-btn.active {
+  border-color: #0057b8;
+  background: #eaf2fd;
+  font-weight: 700;
+}
+.cart-pickup-point {
+  color: #5b6b84;
+  font-size: 14px;
+  margin: -4px 0 10px;
+}
+.checkout-pickup-point {
+  font-weight: 700;
+  color: #102a56;
+  margin: 10px 0 0;
+}
+.other-point-type {
+  color: #8a6d00;
+  background: #fff8dd;
+}

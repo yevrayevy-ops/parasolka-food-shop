@@ -20,6 +20,65 @@ const IN_STOCK_CATEGORY = "Товари в наявності";
 // Чтобы вернуть предзаказные категории — поставьте false.
 const SHOW_ONLY_IN_STOCK = true;
 
+/* =========================================================
+   PICKUP POINTS (точки выдачи)
+   Клиент выбирает точку в начале заказа: витрина «товары
+   в наличии» показывает сток выбранной точки, предзаказ
+   одинаковый для всех точек.
+   Сток по точкам — колонки «Сток: <адрес>» во вкладке
+   «Товары» (см. api/stock.js). Главная точка пока живёт
+   на колонке H «Кількість у стоку»: её списывает Apps
+   Script при заказе. Колонка «Сток: Szondi utca 33» уже
+   создана как зеркало H и станет источником после
+   обновления Apps Script.
+   Чтобы добавить точку: новая колонка «Сток: <адрес>»
+   в таблице + запись сюда с main: false.
+========================================================= */
+
+const PICKUP_POINTS = [
+  { id: "szondi33", name: "Szondi utca 33", main: true }
+];
+
+let pickupPointId = (() => {
+  try {
+    const saved = localStorage.getItem("parasolka_pickup_point");
+    if (PICKUP_POINTS.some(p => p.id === saved)) return saved;
+  } catch (e) {}
+  return PICKUP_POINTS[0].id;
+})();
+
+function currentPickupPoint() {
+  return (
+    PICKUP_POINTS.find(p => p.id === pickupPointId) ||
+    PICKUP_POINTS[0]
+  );
+}
+
+// Сток товара в конкретной точке. Главная точка — живой
+// сток колонки H из Apps Script; остальные — их колонки
+// «Сток: <адрес>», подтянутые через /api/stock.
+function pointStock(product, point) {
+  if (!point || point.main) {
+    return Number(product?.stockQuantity || 0);
+  }
+  const byPoint = product?.stockByPoint || {};
+  return Number(byPoint[point.name] || 0);
+}
+
+function selectedPointStock(product) {
+  return pointStock(product, currentPickupPoint());
+}
+
+// Точки, где товар есть, кроме выбранной (для подсказки
+// «є в іншій точці»).
+function otherPointsWithStock(product) {
+  return PICKUP_POINTS.filter(
+    point =>
+      point.id !== pickupPointId &&
+      pointStock(product, point) > 0
+  );
+}
+
 // Первый рендер каталога: разделы открыты, чтобы товары
 // не прятались во свёрнутых категориях/подкатегориях.
 let catalogInitialized = false;
@@ -35,6 +94,10 @@ const I18N = {
     shop: "🛍 Магазин",
     welcomeTitle: "Ласкаво просимо до Parasolka Food Shop 💛",
     welcomeText: "Магазин українських продуктів у Будапешті. 20% від кожного замовлення йде на дитячі програми Parasolka.",
+    pickupPoint: "📍 Точка видачі",
+    pickupPointCart: "Точка видачі:",
+    availableAtOtherPoint: "📍 Є в іншій точці: ",
+    onlyAtOtherPoint: "У вибраній точці цього товару немає. Він є в іншій точці: ",
     title: "Магазин",
     cart: "🛒 Кошик",
     total: "Разом:",
@@ -131,6 +194,10 @@ const I18N = {
     shop: "🛍 Shop",
     welcomeTitle: "Welcome to Parasolka Food Shop 💛",
     welcomeText: "A shop of Ukrainian products in Budapest. 20% of every order supports Parasolka children's programs.",
+    pickupPoint: "📍 Pickup point",
+    pickupPointCart: "Pickup point:",
+    availableAtOtherPoint: "📍 Available at another pickup point: ",
+    onlyAtOtherPoint: "This item is not available at the selected pickup point. It is available at: ",
     title: "Shop",
     cart: "🛒 Cart",
     total: "Total:",
@@ -235,6 +302,10 @@ const I18N = {
     shop: "🛍 Bolt",
     welcomeTitle: "Üdvözöljük a Parasolka Food Shopban 💛",
     welcomeText: "Ukrán termékek boltja Budapesten. Minden rendelés 20%-a a Parasolka gyermekprogramjait támogatja.",
+    pickupPoint: "📍 Átvételi pont",
+    pickupPointCart: "Átvételi pont:",
+    availableAtOtherPoint: "📍 Elérhető másik átvételi ponton: ",
+    onlyAtOtherPoint: "Ez a termék a kiválasztott átvételi ponton nem elérhető. Elérhető itt: ",
     title: "Bolt",
     cart: "🛒 Kosár",
     total: "Összesen:",
@@ -447,6 +518,42 @@ function setLang(next) {
   lang = next;
   try { localStorage.setItem("parasolka_lang", lang); } catch (e) {}
   applyStaticTexts();
+  renderPickupPoints();
+  render();
+}
+
+/* =========================================================
+   PICKUP POINT SELECTOR
+========================================================= */
+
+function renderPickupPoints() {
+  const wrap = document.getElementById("pickupPoints");
+  if (!wrap) return;
+
+  wrap.innerHTML = PICKUP_POINTS.map(point => `
+    <button
+      type="button"
+      class="pickup-point-btn${point.id === pickupPointId ? " active" : ""}"
+      data-point="${escapeHtml(point.id)}"
+    >📍 ${escapeHtml(point.name)}</button>
+  `).join("");
+
+  wrap.querySelectorAll(".pickup-point-btn").forEach(btn => {
+    btn.onclick = () => setPickupPoint(btn.dataset.point);
+  });
+}
+
+function setPickupPoint(id) {
+  if (!PICKUP_POINTS.some(p => p.id === id)) return;
+  if (id === pickupPointId) return;
+
+  pickupPointId = id;
+  try {
+    localStorage.setItem("parasolka_pickup_point", id);
+  } catch (e) {}
+
+  renderPickupPoints();
+  refreshVisibleProducts();
   render();
 }
 
@@ -505,7 +612,43 @@ function isVisibleInCatalog(product) {
     return !SHOW_ONLY_IN_STOCK;
   }
 
-  return Number(product?.stockQuantity || 0) > 0;
+  // Показываем товар, если он есть в выбранной точке.
+  // Если в выбранной нет, но есть в другой — тоже показываем,
+  // с подсказкой «є в іншій точці» (купить можно, сменив точку).
+  return (
+    selectedPointStock(product) > 0 ||
+    otherPointsWithStock(product).length > 0
+  );
+}
+
+// Все товары каталога без фильтра витрины: при смене точки
+// видимый набор пересобирается из этого списка.
+let allProducts = [];
+
+function refreshVisibleProducts() {
+  products = allProducts.filter(isVisibleInCatalog);
+
+  // Корзину подрезаем под сток выбранной точки.
+  let adjusted = false;
+  Object.keys(cart).forEach(id => {
+    const product = allProducts.find(
+      p => String(p.id) === String(id)
+    );
+    if (!product) {
+      delete cart[id];
+      adjusted = true;
+      return;
+    }
+    if (isInStockProduct(product)) {
+      const max = selectedPointStock(product);
+      if (cart[id] > max) {
+        if (max > 0) cart[id] = max;
+        else delete cart[id];
+        adjusted = true;
+      }
+    }
+  });
+  return adjusted;
 }
 
 /* =========================================================
@@ -756,8 +899,16 @@ function render() {
         const description = descriptionText(p) ? `
           <div class="description">${escapeHtml(descriptionText(p))}</div>
         ` : "";
+        const otherPoints = isInStockProduct(p)
+          ? otherPointsWithStock(p)
+          : [];
+        const atSelectedPoint =
+          !isInStockProduct(p) || selectedPointStock(p) > 0;
         const productType = isInStockProduct(p) ? `
           <div class="product-type stock-type">${t("canPickupNow")}</div>
+          ${!atSelectedPoint && otherPoints.length ? `
+            <div class="product-type other-point-type">${t("availableAtOtherPoint")}${escapeHtml(otherPoints.map(point => point.name).join(", "))}</div>
+          ` : ""}
         ` : `
           <div class="product-type preorder-type">${t("preorderBadge")}</div>
         `;
@@ -771,7 +922,7 @@ function render() {
           <div class="controls">
             <button ${!p.available ? "disabled" : ""} onclick="change('${escapeHtml(String(p.id))}', -1)">−</button>
             <span class="qty">${q}</span>
-            <button ${!p.available ? "disabled" : ""} onclick="change('${escapeHtml(String(p.id))}', 1)">+</button>
+            <button ${!p.available || !atSelectedPoint ? "disabled" : ""} onclick="change('${escapeHtml(String(p.id))}', 1)">+</button>
           </div>
         `;
         target.appendChild(d);
@@ -866,19 +1017,23 @@ function change(id, delta) {
     product.category ===
     "Товари в наявності" &&
     delta > 0 &&
-    newQuantity >
-      Number(
-        product.stockQuantity || 0
-      )
+    newQuantity > selectedPointStock(product)
   ) {
 
-    alert(
-      t("onlyAvailable") +
-      Number(
-        product.stockQuantity || 0
-      ) +
-      t("pcs")
-    );
+    const others = otherPointsWithStock(product);
+
+    if (selectedPointStock(product) === 0 && others.length) {
+      alert(
+        t("onlyAtOtherPoint") +
+        others.map(point => point.name).join(", ")
+      );
+    } else {
+      alert(
+        t("onlyAvailable") +
+        selectedPointStock(product) +
+        t("pcs")
+      );
+    }
 
     return;
   }
@@ -976,6 +1131,13 @@ function renderCart() {
     document.getElementById(
       "cartItems"
     );
+
+  const pointLine =
+    document.getElementById("cartPickupPoint");
+  if (pointLine) {
+    pointLine.textContent =
+      t("pickupPointCart") + " " + currentPickupPoint().name;
+  }
 
   const calculation =
     getCartCalculation();
@@ -1256,6 +1418,15 @@ async function loadProducts() {
     '<div class="loading">' + t("loadingProducts") + '</div>';
 
   try {
+    // Сток по точкам выдачи (колонки «Сток: <адрес>»).
+    // Ошибка здесь не ломает каталог: главная точка живёт
+    // на общем стоке из Apps Script.
+    const pointStockPromise = fetch("/api/stock", {
+      cache: "no-store"
+    })
+      .then(r => (r.ok ? r.json() : null))
+      .catch(() => null);
+
     const response =
       await fetch(
         APPS_SCRIPT_URL,
@@ -1281,10 +1452,15 @@ async function loadProducts() {
       );
     }
 
-    products =
+    const pointStockData = await pointStockPromise;
+    const stockById = pointStockData?.stock || {};
+
+    allProducts =
       data.map(
         p => ({
           ...p,
+
+          stockByPoint: stockById[String(p.id)] || {},
 
           // Apps Script отдаёт часть id строками ("255"), часть числами.
           // Нормализуем к строке, чтобы корзина и обработчики не зависели от типа.
@@ -1306,20 +1482,11 @@ async function loadProducts() {
             ).toLowerCase() ===
               "да"
         })
-      )
-      .filter(isVisibleInCatalog);
+      );
 
-    // Убираем из корзины товары, которых больше нет в витрине
-    // (например, сток ушёл в 0).
-    Object.keys(cart).forEach(id => {
-      if (
-        !products.some(
-          p => String(p.id) === String(id)
-        )
-      ) {
-        delete cart[id];
-      }
-    });
+    // Видимая витрина зависит от выбранной точки выдачи;
+    // корзина подрезается под её сток.
+    refreshVisibleProducts();
 
     render();
 
@@ -1978,6 +2145,13 @@ const DELIVERY_FEE = 2000;
 function updateCheckoutDeliveryUI() {
   if (!fulfillmentSelect) return;
   const isDelivery = fulfillmentSelect.value === "delivery";
+  const pointLine = document.getElementById("checkoutPickupPoint");
+  if (pointLine) {
+    pointLine.textContent = isDelivery
+      ? ""
+      : t("pickupPointCart") + " " + currentPickupPoint().name;
+    pointLine.classList.toggle("hidden", isDelivery);
+  }
   deliveryFields.classList.toggle("hidden", !isDelivery);
   deliveryDistrictSelect.required = isDelivery;
   deliveryAddressInput.required = isDelivery;
@@ -2088,7 +2262,9 @@ document.getElementById(
           // после списания стока, без снимка заказ ровно в остаток
           // выглядел как отсутствие товара.
           stockQuantity:
-            Number(p.stockQuantity || 0),
+            isInStockProduct(p)
+              ? selectedPointStock(p)
+              : Number(p.stockQuantity || 0),
 
           available:
             p.available === true
@@ -2107,15 +2283,31 @@ document.getElementById(
      * по типу товара.
      */
 
+    const pickupPoint = currentPickupPoint();
+    const userComment =
+      document.getElementById(
+        "comment"
+      ).value.trim();
+
     const order = {
       name,
 
       phone,
 
+      // Точка выдачи видна в таблице в колонке «Комментарий»
+      // (Apps Script отдельное поле пока не пишет) и отдельным
+      // полем pickupPoint для бота и будущего Apps Script.
       comment:
-        document.getElementById(
-          "comment"
-        ).value.trim(),
+        fulfillment === "delivery"
+          ? userComment
+          : "Точка видачі: " +
+            pickupPoint.name +
+            (userComment ? " | " + userComment : ""),
+
+      pickupPoint: {
+        id: pickupPoint.id,
+        name: pickupPoint.name
+      },
 
       items,
 
@@ -2320,6 +2512,9 @@ function showOrderSuccess(orderNumber, order) {
       ? `<p><strong>${t("orderNo")}${escapeHtml(orderNumber)}</strong></p>`
       : ""}
     <p>${t("total")} <strong>${money(order.total)}</strong></p>
+    ${!isDelivery && order.pickupPoint?.name
+      ? `<p>${t("pickupPointCart")} <strong>${escapeHtml(order.pickupPoint.name)}</strong></p>`
+      : ""}
     <p>${isDelivery ? t("successContactDelivery") : t("successContactPickup")}</p>
     <p>${t("successQuestions")}</p>
     <p>${t("successDonation")}</p>
@@ -2352,6 +2547,7 @@ document.querySelectorAll("#langSwitch button").forEach(btn => {
 });
 
 applyStaticTexts();
+renderPickupPoints();
 createOrdersModal();
 setupMyOrdersButton();
 if (!isTelegram) {

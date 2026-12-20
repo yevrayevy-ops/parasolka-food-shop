@@ -54,6 +54,14 @@
   </section>
 
 
+  <!-- ТОЧКА ВИДАЧІ -->
+
+  <section class="pickup-points">
+    <div class="pickup-points-label" data-i18n="pickupPoint">📍 Точка видачі</div>
+    <div id="pickupPoints" class="pickup-points-list"></div>
+  </section>
+
+
   <!-- КАТАЛОГ -->
 
   <section id="catalog"></section>
@@ -64,6 +72,8 @@
   <section id="cart" class="cart">
 
     <h2 data-i18n="cart">🛒 Кошик</h2>
+
+    <div id="cartPickupPoint" class="cart-pickup-point"></div>
 
     <div id="cartItems"></div>
 
@@ -196,6 +206,8 @@
       </label>
       <p class="delivery-note" data-i18n="deliveryNote">Доставка доступна лише в районах VI, VII, VIII та IX Будапешта.</p>
     </div>
+
+    <p id="checkoutPickupPoint" class="checkout-pickup-point"></p>
 
     <div id="checkoutTotal" class="checkout-total" aria-live="polite"></div>
 
