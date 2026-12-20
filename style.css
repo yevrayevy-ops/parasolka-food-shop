@@ -526,3 +526,18 @@ input::placeholder, textarea::placeholder {
   opacity: .9;
   margin-bottom: 6px;
 }
+
+/* Welcome block */
+.welcome {
+  text-align: center;
+  background: linear-gradient(180deg, #fff8dd 0%, #ffffff 100%);
+  border: 1px solid #dce6f3;
+  border-top: 4px solid #ffd500;
+  border-radius: 20px;
+  padding: 18px 20px 14px;
+  margin: 16px auto 4px;
+  max-width: 720px;
+  box-shadow: 0 4px 16px rgba(16,42,86,.08);
+}
+.welcome h2 { color: #102a56; font-size: 21px; margin: 0 0 6px; }
+.welcome p { color: #5b6b84; font-size: 15px; line-height: 1.45; margin: 0; }

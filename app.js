@@ -33,6 +33,8 @@ let catalogInitialized = false;
 const I18N = {
   uk: {
     shop: "🛍 Магазин",
+    welcomeTitle: "Ласкаво просимо до Parasolka Food Shop 💛",
+    welcomeText: "Магазин українських продуктів у Будапешті. 20% від кожного замовлення йде на дитячі програми Parasolka.",
     title: "Магазин",
     cart: "🛒 Кошик",
     total: "Разом:",
@@ -127,6 +129,8 @@ const I18N = {
   },
   en: {
     shop: "🛍 Shop",
+    welcomeTitle: "Welcome to Parasolka Food Shop 💛",
+    welcomeText: "A shop of Ukrainian products in Budapest. 20% of every order supports Parasolka children's programs.",
     title: "Shop",
     cart: "🛒 Cart",
     total: "Total:",
@@ -229,6 +233,8 @@ const I18N = {
   },
   hu: {
     shop: "🛍 Bolt",
+    welcomeTitle: "Üdvözöljük a Parasolka Food Shopban 💛",
+    welcomeText: "Ukrán termékek boltja Budapesten. Minden rendelés 20%-a a Parasolka gyermekprogramjait támogatja.",
     title: "Bolt",
     cart: "🛒 Kosár",
     total: "Összesen:",
