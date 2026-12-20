@@ -32,9 +32,9 @@ Pickup points (точки выдачи):
   the card shows a hint with the other point's address.
 - Order carries pickupPoint {id, name}; the point is also prefixed
   into the order comment ("Точка видачі: ...") so it is visible in
-  the "Заказы" sheet. Column O "Точка выдачи" is reserved for
+  the "Заказы" sheet. Column W "Точка выдачи" is reserved for
   Apps Script to fill once updated.
 - To add a point: add a "Сток: <address>" column in "Товары" with
   quantities, add {id, name, main:false} to PICKUP_POINTS in app.js.
   Full per-point deduction needs the Apps Script update (deduct the
-  point's column, write column O).
+  point's column, write column W).
