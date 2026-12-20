@@ -1724,26 +1724,82 @@ document.getElementById(
 
     try {
 
-      await fetch(
-        APPS_SCRIPT_URL,
-        {
-          method:
-            "POST",
+      const orderResponse =
+        await fetch(
+          APPS_SCRIPT_URL,
+          {
+            method:
+              "POST",
 
-          headers: {
-            "Content-Type":
-              "text/plain;charset=utf-8"
-          },
+            headers: {
+              "Content-Type":
+                "text/plain;charset=utf-8"
+            },
 
-          body:
-            JSON.stringify(
-              order
-            ),
+            body:
+              JSON.stringify(
+                order
+              )
+          }
+        );
 
-          mode:
-            "no-cors"
+      let orderResult = null;
+
+      try {
+        orderResult =
+          await orderResponse.json();
+      } catch (error) {
+        // Ответ не JSON — заказ мог записаться,
+        // не ломаем оформление.
+        console.log(
+          "Не вдалося прочитати відповідь замовлення",
+          error
+        );
+      }
+
+      if (
+        orderResult &&
+        orderResult.success === false
+      ) {
+        throw new Error(
+          orderResult.error ||
+          "Замовлення не прийнято"
+        );
+      }
+
+      /*
+       * Автосообщение покупателю через бота.
+       * Ошибка здесь не должна ломать заказ:
+       * он уже записан в таблицу.
+       */
+
+      try {
+        if (tg?.initData) {
+          await fetch(
+            "https://parasolka-ai-bot.vercel.app/api/order-notify",
+            {
+              method: "POST",
+
+              headers: {
+                "Content-Type":
+                  "application/json"
+              },
+
+              body: JSON.stringify({
+                initData: tg.initData,
+                orderNumber:
+                  orderResult?.orderNumber ?? "",
+                order
+              })
+            }
+          );
         }
-      );
+      } catch (error) {
+        console.log(
+          "Не вдалося надіслати повідомлення про замовлення",
+          error
+        );
+      }
 
       document.getElementById(
         "modal"
