@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parasolka Food Shop</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #f6f7f9; color: #1c1e21; padding: 24px;
+  }
+  .card { max-width: 360px; width: 100%; text-align: center; }
+  h1 { font-size: 22px; margin: 0 0 8px; }
+  p { color: #555; margin: 0 0 24px; font-size: 15px; }
+  a.btn {
+    display: block; padding: 14px 20px; margin: 10px 0; border-radius: 12px;
+    font-size: 16px; font-weight: 600; text-decoration: none;
+  }
+  a.tg { background: #229ed9; color: #fff; }
+  a.web { background: #fff; color: #1c1e21; border: 1px solid #d8dce1; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>Parasolka Food Shop 💛</h1>
+  <p id="msg">Відкриваємо магазин…</p>
+  <a class="btn tg" id="btn-tg" href="https://t.me/Parasolkafoodbot?startapp">Відкрити в Telegram</a>
+  <a class="btn web" id="btn-web" href="/">Відкрити на сайті</a>
+</div>
+<script>
+(function () {
+  var TG_APP_URL = "tg://resolve?domain=Parasolkafoodbot&startapp=";
+  var WEB_URL = "/";
+  var FALLBACK_MS = 2000;
+
+  var texts = {
+    uk: { msg: "Відкриваємо магазин…", tg: "Відкрити в Telegram", web: "Відкрити на сайті" },
+    en: { msg: "Opening the shop…", tg: "Open in Telegram", web: "Open on the website" },
+    hu: { msg: "Megnyitjuk a boltot…", tg: "Megnyitás Telegramon", web: "Megnyitás a weboldalon" }
+  };
+  var lang = (navigator.language || "uk").slice(0, 2).toLowerCase();
+  var t = texts[lang] || texts.uk;
+  document.documentElement.lang = texts[lang] ? lang : "uk";
+  document.getElementById("msg").textContent = t.msg;
+  document.getElementById("btn-tg").textContent = t.tg;
+  document.getElementById("btn-web").textContent = t.web;
+
+  var ua = navigator.userAgent || "";
+  var isMobile = /Android|iPhone|iPad|iPod/i.test(ua);
+
+  if (!isMobile) {
+    // Desktop: go straight to the web shop.
+    window.location.replace(WEB_URL);
+    return;
+  }
+
+  var timer = setTimeout(function () {
+    window.location.replace(WEB_URL);
+  }, FALLBACK_MS);
+
+  // If Telegram opened, the page goes to background — cancel the fallback
+  // so returning to the browser later does not bounce to the website.
+  function cancelFallback() { clearTimeout(timer); }
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) cancelFallback();
+  });
+  window.addEventListener("pagehide", cancelFallback);
+  window.addEventListener("blur", cancelFallback);
+
+  window.location.href = TG_APP_URL;
+})();
+</script>
+</body>
+</html>
