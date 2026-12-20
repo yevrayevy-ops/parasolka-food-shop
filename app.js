@@ -463,6 +463,17 @@ function isInStockProduct(product) {
   );
 }
 
+// Товар из стока со стоком 0 в витрине не показываем вообще.
+// Предзаказные категории (не «Товари в наявності») с E=Да
+// остаются заказываемыми независимо от стока.
+function isVisibleInCatalog(product) {
+  if (!isInStockProduct(product)) {
+    return true;
+  }
+
+  return Number(product?.stockQuantity || 0) > 0;
+}
+
 /* =========================================================
    CUSTOMER DATA
 ========================================================= */
@@ -791,7 +802,8 @@ function change(id, delta) {
 
   if (
     !product ||
-    !product.available
+    !product.available ||
+    !isVisibleInCatalog(product)
   ) {
     return;
   }
@@ -1250,7 +1262,20 @@ async function loadProducts() {
             ).toLowerCase() ===
               "да"
         })
-      );
+      )
+      .filter(isVisibleInCatalog);
+
+    // Убираем из корзины товары, которых больше нет в витрине
+    // (например, сток ушёл в 0).
+    Object.keys(cart).forEach(id => {
+      if (
+        !products.some(
+          p => String(p.id) === String(id)
+        )
+      ) {
+        delete cart[id];
+      }
+    });
 
     render();
 
