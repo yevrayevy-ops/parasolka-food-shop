@@ -743,9 +743,9 @@ function render() {
           ${productType}
           <div class="price">${money(p.price)}${!p.available ? t("outOfStock") : ""}</div>
           <div class="controls">
-            <button ${!p.available ? "disabled" : ""} onclick="change(${JSON.stringify(p.id)}, -1)">−</button>
+            <button ${!p.available ? "disabled" : ""} onclick="change('${escapeHtml(String(p.id))}', -1)">−</button>
             <span class="qty">${q}</span>
-            <button ${!p.available ? "disabled" : ""} onclick="change(${JSON.stringify(p.id)}, 1)">+</button>
+            <button ${!p.available ? "disabled" : ""} onclick="change('${escapeHtml(String(p.id))}', 1)">+</button>
           </div>
         `;
         target.appendChild(d);
@@ -1259,6 +1259,10 @@ async function loadProducts() {
       data.map(
         p => ({
           ...p,
+
+          // Apps Script отдаёт часть id строками ("255"), часть числами.
+          // Нормализуем к строке, чтобы корзина и обработчики не зависели от типа.
+          id: String(p.id),
 
           price:
             Number(
