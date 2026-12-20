@@ -2,7 +2,11 @@ const APPS_SCRIPT_URL = "/api/google";
 
 const tg = window.Telegram?.WebApp;
 
-if (tg) {
+// В обычном браузере telegram-web-app.js тоже создаёт WebApp,
+// но initData пустой — по нему отличаем Telegram от веба.
+const isTelegram = Boolean(tg?.initData);
+
+if (isTelegram) {
   tg.ready();
   tg.expand();
 }
@@ -92,6 +96,10 @@ const I18N = {
     orderSent: "Замовлення відправлено! Ми зв’яжемося з вами для підтвердження.",
     orderSendError: "Не вдалося відправити замовлення. Спробуйте ще раз.",
     hello: "Вітаємо, ",
+    successContactPickup: "📩 Замовлення отримано. Найближчим часом з вами зв’яжеться людина, щоб домовитися, коли забрати.",
+    successContactDelivery: "📩 Замовлення отримано. Найближчим часом з вами зв’яжеться людина, щоб домовитися про доставку.",
+    successQuestions: "З усіх питань можете писати в Telegram @Jeniay1.",
+    successDonation: "20% вартості замовлення йде на дитячі програми Parasolka.",
     categories: {
       "Товари в наявності": "Товари в наявності",
       "Ковбаси та м'ясні делікатеси": "Ковбаси та м'ясні делікатеси",
@@ -182,6 +190,10 @@ const I18N = {
     orderSent: "Order sent! We will contact you to confirm.",
     orderSendError: "Could not send the order. Please try again.",
     hello: "Hello, ",
+    successContactPickup: "📩 Your order has been received. Someone will contact you shortly to arrange pickup.",
+    successContactDelivery: "📩 Your order has been received. Someone will contact you shortly to arrange delivery.",
+    successQuestions: "For any questions, you can message us on Telegram @Jeniay1.",
+    successDonation: "20% of your order supports Parasolka children's programs.",
     categories: {
       "Товари в наявності": "In stock",
       "Ковбаси та м'ясні делікатеси": "Sausages & meat delicacies",
@@ -280,6 +292,10 @@ const I18N = {
     orderSent: "Rendelés elküldve! Hamarosan felvesszük Önnel a kapcsolatot a megerősítéshez.",
     orderSendError: "Nem sikerült elküldeni a rendelést. Próbálja újra.",
     hello: "Üdvözöljük, ",
+    successContactPickup: "📩 Rendelését megkaptuk. Hamarosan felvesszük Önnel a kapcsolatot, hogy egyeztessük az átvétel időpontját.",
+    successContactDelivery: "📩 Rendelését megkaptuk. Hamarosan felvesszük Önnel a kapcsolatot, hogy egyeztessük a kiszállítást.",
+    successQuestions: "Kérdés esetén írjon nekünk Telegramon: @Jeniay1.",
+    successDonation: "A rendelés értékének 20%-a a Parasolka gyermekprogramjait támogatja.",
     categories: {
       "Товари в наявності": "Készleten",
       "Ковбаси та м'ясні делікатеси": "Kolbászok és húsdelikáteszek",
@@ -325,7 +341,11 @@ function initialLang() {
   const tgLang = String(
     tg?.initDataUnsafe?.user?.language_code || ""
   ).slice(0, 2).toLowerCase();
-  return LANGS.includes(tgLang) ? tgLang : "uk";
+  if (LANGS.includes(tgLang)) return tgLang;
+  // Веб-версия без Telegram: язык браузера.
+  const browserLang = String(navigator.language || "")
+    .slice(0, 2).toLowerCase();
+  return LANGS.includes(browserLang) ? browserLang : "uk";
 }
 
 let lang = initialLang();
@@ -2116,7 +2136,11 @@ document.getElementById(
       parasolkaAmount,
 
       telegramUser:
-        getTelegramUser()
+        getTelegramUser(),
+
+      source: isTelegram ? "telegram" : "web",
+
+      language: lang
     };
 
     /*
@@ -2204,26 +2228,28 @@ document.getElementById(
        */
 
       try {
-        if (tg?.initData) {
-          await fetch(
-            "https://parasolka-ai-bot.vercel.app/api/order-notify",
-            {
-              method: "POST",
+        // В Telegram бот пишет покупателю и владельцу,
+        // с сайта — только владельцу (source: "web").
+        await fetch(
+          "https://parasolka-ai-bot.vercel.app/api/order-notify",
+          {
+            method: "POST",
 
-              headers: {
-                "Content-Type":
-                  "application/json"
-              },
+            headers: {
+              "Content-Type":
+                "application/json"
+            },
 
-              body: JSON.stringify({
-                initData: tg.initData,
-                orderNumber:
-                  orderResult?.orderNumber ?? "",
-                order
-              })
-            }
-          );
-        }
+            body: JSON.stringify({
+              initData: tg?.initData || "",
+              source: order.source,
+              language: lang,
+              orderNumber:
+                orderResult?.orderNumber ?? "",
+              order
+            })
+          }
+        );
       } catch (error) {
         console.log(
           "Не вдалося надіслати повідомлення про замовлення",
@@ -2246,7 +2272,10 @@ document.getElementById(
 
       render();
 
-alert(t("orderSent"));
+      showOrderSuccess(
+        orderResult?.orderNumber ?? "",
+        order
+      );
 
     } catch (error) {
 
@@ -2266,6 +2295,49 @@ alert(t("orderSendError"));
   };
 
 /* =========================================================
+   ORDER SUCCESS
+========================================================= */
+
+function showOrderSuccess(orderNumber, order) {
+  const modal = document.getElementById("successModal");
+  const content = document.getElementById("successContent");
+
+  if (!modal || !content) {
+    alert(t("orderSent"));
+    return;
+  }
+
+  const isDelivery = order.fulfillment === "delivery";
+
+  content.innerHTML = `
+    ${orderNumber !== "" && orderNumber != null
+      ? `<p><strong>${t("orderNo")}${escapeHtml(orderNumber)}</strong></p>`
+      : ""}
+    <p>${t("total")} <strong>${money(order.total)}</strong></p>
+    <p>${isDelivery ? t("successContactDelivery") : t("successContactPickup")}</p>
+    <p>${t("successQuestions")}</p>
+    <p>${t("successDonation")}</p>
+  `;
+
+  // «Мої замовлення» работает только в Telegram (нужен Telegram ID).
+  const showOrders = document.getElementById("showOrders");
+  if (showOrders) {
+    showOrders.classList.toggle("hidden", !isTelegram);
+  }
+
+  modal.classList.remove("hidden");
+}
+
+document.getElementById("continueShopping").onclick = () => {
+  document.getElementById("successModal").classList.add("hidden");
+};
+
+document.getElementById("showOrders").onclick = () => {
+  document.getElementById("successModal").classList.add("hidden");
+  loadMyOrders();
+};
+
+/* =========================================================
    START
 ========================================================= */
 
@@ -2276,5 +2348,9 @@ document.querySelectorAll("#langSwitch button").forEach(btn => {
 applyStaticTexts();
 createOrdersModal();
 setupMyOrdersButton();
+if (!isTelegram) {
+  // Без Telegram ID список заказов недоступен — не показываем кнопку.
+  document.getElementById("ordersSection")?.classList.add("hidden");
+}
 loadTranslations();
 loadProducts();
