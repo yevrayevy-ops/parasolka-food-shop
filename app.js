@@ -12,6 +12,14 @@ const cart = {};
 
 const IN_STOCK_CATEGORY = "Товари в наявності";
 
+// Временно показываем только товары в наличии.
+// Чтобы вернуть предзаказные категории — поставьте false.
+const SHOW_ONLY_IN_STOCK = true;
+
+// Первый рендер каталога: разделы открыты, чтобы товары
+// не прятались во свёрнутых категориях/подкатегориях.
+let catalogInitialized = false;
+
 /* =========================================================
    I18N: українська / English / Magyar
    Product name translations live in translations.json
@@ -468,7 +476,7 @@ function isInStockProduct(product) {
 // остаются заказываемыми независимо от стока.
 function isVisibleInCatalog(product) {
   if (!isInStockProduct(product)) {
-    return true;
+    return !SHOW_ONLY_IN_STOCK;
   }
 
   return Number(product?.stockQuantity || 0) > 0;
@@ -677,9 +685,11 @@ function render() {
       details.dataset.category =
         cat;
 
-      // При первом открытии магазина все основные категории свернуты.
-      // Уже открытые пользователем категории сохраняются при перерисовке.
-      details.open = openCategories.has(cat);
+      // При первом открытии раздел наличия развёрнут, чтобы товары
+      // сразу были видны. Дальше сохраняется выбор пользователя.
+      details.open =
+        openCategories.has(cat) ||
+        (!catalogInitialized && cat === IN_STOCK_CATEGORY);
 
       const summary =
         document.createElement(
@@ -754,7 +764,9 @@ function render() {
           const subDetails = document.createElement("details");
           subDetails.className = "stock-subcategory";
           subDetails.dataset.subcategory = subcategory;
-          subDetails.open = openSubcategories.has(subcategory);
+          subDetails.open =
+            openSubcategories.has(subcategory) ||
+            !catalogInitialized;
 
           const subSummary = document.createElement("summary");
           subSummary.textContent = "🗂 " + categoryName(subcategory);
@@ -779,6 +791,8 @@ function render() {
       );
     }
   );
+
+  catalogInitialized = true;
 
   renderCart();
 
