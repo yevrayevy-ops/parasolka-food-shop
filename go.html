@@ -38,6 +38,18 @@
 </div>
 <script>
 (function () {
+  // Click counter: record every opening of /go in the "Клики" sheet
+  // of telegram_shop_catalog via Apps Script (action=click).
+  // keepalive lets the signal leave even on instant redirect.
+  try {
+    fetch("/api/google?action=click&source=go&t=" + Date.now(), {
+      method: "GET",
+      mode: "no-cors",
+      cache: "no-store",
+      keepalive: true
+    }).catch(function () {});
+  } catch (e) {}
+
   var TG_APP_URL = "tg://resolve?domain=Parasolkafoodbot&startapp=";
   var WEB_URL = "/";
   var FALLBACK_MS = 2000;
