@@ -126,6 +126,8 @@ const I18N = {
     other: "Інше",
     inStockCat: "🟢 Товари в наявності — можна забрати зараз",
     canPickupNow: "🟢 Можна забрати зараз",
+    stockLeft: "В наявності: ",
+    stockPcs: " шт",
     preorderBadge: "📦 Попереднє замовлення · знижка 10%",
     outOfStock: " — немає в наявності",
     onlyAvailable: "Доступно лише ",
@@ -226,6 +228,8 @@ const I18N = {
     other: "Other",
     inStockCat: "🟢 In stock — ready for pickup now",
     canPickupNow: "🟢 Ready for pickup now",
+    stockLeft: "In stock: ",
+    stockPcs: " pcs",
     preorderBadge: "📦 Pre-order · 10% discount",
     outOfStock: " — out of stock",
     onlyAvailable: "Only ",
@@ -334,6 +338,8 @@ const I18N = {
     other: "Egyéb",
     inStockCat: "🟢 Készleten — azonnal átvehető",
     canPickupNow: "🟢 Azonnal átvehető",
+    stockLeft: "Készleten: ",
+    stockPcs: " db",
     preorderBadge: "📦 Előrendelés · 10% kedvezmény",
     outOfStock: " — nincs készleten",
     onlyAvailable: "Csak ",
@@ -904,6 +910,13 @@ function render() {
           : [];
         const atSelectedPoint =
           !isInStockProduct(p) || selectedPointStock(p) > 0;
+        const stockQty = selectedPointStock(p);
+        const stockQtyText = Number.isInteger(stockQty)
+          ? String(stockQty)
+          : String(Math.round(stockQty * 100) / 100);
+        const stockBadge = isInStockProduct(p) ? `
+          <div class="stock-qty">${t("stockLeft")}${stockQtyText}${t("stockPcs")}</div>
+        ` : "";
         const productType = isInStockProduct(p) ? `
           <div class="product-type stock-type">${t("canPickupNow")}</div>
           ${!atSelectedPoint && otherPoints.length ? `
@@ -915,6 +928,7 @@ function render() {
 
         d.innerHTML = `
           ${photo}
+          ${stockBadge}
           <h3>${escapeHtml(productName(p))}</h3>
           ${description}
           ${productType}
