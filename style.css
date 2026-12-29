@@ -543,6 +543,29 @@ input::placeholder, textarea::placeholder {
 .welcome p { color: #5b6b84; font-size: 15px; line-height: 1.45; margin: 0; }
 
 /* ---------- Точки выдачи ---------- */
+/* ---------- Пошук ---------- */
+.search {
+  max-width: 720px;
+  margin: 12px auto 4px;
+  padding: 0 4px;
+}
+.search input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  background: #ffffff;
+  color: var(--text);
+  font: inherit;
+  font-size: 16px;
+  min-height: 48px;
+}
+.search input:focus {
+  outline: 2px solid var(--blue-soft);
+  outline-offset: 1px;
+  border-color: var(--blue-soft);
+}
+
 .pickup-points {
   max-width: 720px;
   margin: 12px auto 4px;
