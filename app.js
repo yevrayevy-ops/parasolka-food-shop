@@ -83,6 +83,10 @@ function otherPointsWithStock(product) {
 // не прятались во свёрнутых категориях/подкатегориях.
 let catalogInitialized = false;
 
+// Поточний пошуковий запит, уже в нижньому регістрі.
+// Порожній — звичайний вигляд каталогу за категоріями.
+let searchQuery = "";
+
 /* =========================================================
    I18N: українська / English / Magyar
    Product name translations live in translations.json
@@ -145,6 +149,8 @@ const I18N = {
     loadProductsError: "Не вдалося завантажити товари.<br><br>Перевірте підключення до інтернету та спробуйте відкрити магазин ще раз.",
     loadingOrders: "Завантажуємо замовлення…",
     noOrders: "У вас ще немає замовлень.",
+    searchPh: "Пошук товарів…",
+    searchNoResults: "Нічого не знайдено. Спробуйте іншу назву.",
     inStockShort: "Можна забрати зараз",
     preorderShort: "Потрібно замовляти заздалегідь",
     orderNo: "Замовлення №",
@@ -247,6 +253,8 @@ const I18N = {
     loadProductsError: "Could not load products.<br><br>Check your internet connection and try opening the shop again.",
     loadingOrders: "Loading orders…",
     noOrders: "You have no orders yet.",
+    searchPh: "Search products…",
+    searchNoResults: "Nothing found. Try another product name.",
     inStockShort: "Ready for pickup now",
     preorderShort: "Order in advance",
     orderNo: "Order #",
@@ -357,6 +365,8 @@ const I18N = {
     loadProductsError: "Nem sikerült betölteni a termékeket.<br><br>Ellenőrizze az internetkapcsolatot, és nyissa meg újra a boltot.",
     loadingOrders: "Rendelések betöltése…",
     noOrders: "Még nincs rendelése.",
+    searchPh: "Termék keresése…",
+    searchNoResults: "Nincs találat. Próbáljon másik terméknevet.",
     inStockShort: "Azonnal átvehető",
     preorderShort: "Előre kell rendelni",
     orderNo: "Rendelés #",
@@ -627,6 +637,36 @@ function isVisibleInCatalog(product) {
   );
 }
 
+/* =========================================================
+   SEARCH
+========================================================= */
+
+// Пошук іде по всіх варіантах назви товару: українській (name),
+// англійській та угорській — і з полів товару (nameEn/nameHu),
+// і з translations.json (productTranslations). Плюс назва
+// категорії та підкатегорії (сира й локалізована).
+// query уже приведений до нижнього регістру.
+function productMatchesSearch(product, query) {
+  const tr = productTranslations[String(product.id)] || {};
+
+  const candidates = [
+    product.name,
+    product.nameEn,
+    product.nameHu,
+    tr.uk,
+    tr.en,
+    tr.hu,
+    product.category,
+    categoryName(product.category || ""),
+    product.subcategory,
+    categoryName(product.subcategory || "")
+  ];
+
+  return candidates.some(value =>
+    String(value || "").toLowerCase().includes(query)
+  );
+}
+
 // Все товары каталога без фильтра витрины: при смене точки
 // видимый набор пересобирается из этого списка.
 let allProducts = [];
@@ -821,6 +861,87 @@ function render() {
     return;
   }
 
+  // Картка товару: одна й та сама на каталог за категоріями
+  // і на результати пошуку.
+  const appendProduct = (target, p) => {
+    const d = document.createElement("div");
+    d.className = "product";
+    const q = cart[p.id] || 0;
+    const photo = p.photo ? `
+      <img src="${escapeHtml(p.photo)}" alt="" class="product-photo">
+    ` : "";
+    const description = descriptionText(p) ? `
+      <div class="description">${escapeHtml(descriptionText(p))}</div>
+    ` : "";
+    const otherPoints = isInStockProduct(p)
+      ? otherPointsWithStock(p)
+      : [];
+    const atSelectedPoint =
+      !isInStockProduct(p) || selectedPointStock(p) > 0;
+    const stockQty = selectedPointStock(p);
+    const stockQtyText = Number.isInteger(stockQty)
+      ? String(stockQty)
+      : String(Math.round(stockQty * 100) / 100);
+    const stockBadge = isInStockProduct(p) ? `
+      <div class="stock-qty">${t("stockLeft")}${stockQtyText}${t("stockPcs")}</div>
+    ` : "";
+    const productType = isInStockProduct(p) ? `
+      <div class="product-type stock-type">${t("canPickupNow")}</div>
+      ${!atSelectedPoint && otherPoints.length ? `
+        <div class="product-type other-point-type">${t("availableAtOtherPoint")}${escapeHtml(otherPoints.map(point => point.name).join(", "))}</div>
+      ` : ""}
+    ` : `
+      <div class="product-type preorder-type">${t("preorderBadge")}</div>
+    `;
+
+    d.innerHTML = `
+      ${photo}
+      ${stockBadge}
+      <h3>${escapeHtml(productName(p))}</h3>
+      ${description}
+      ${productType}
+      <div class="price">${money(p.price)}${!p.available ? t("outOfStock") : ""}</div>
+      <div class="controls">
+        <button ${!p.available ? "disabled" : ""} onclick="change('${escapeHtml(String(p.id))}', -1)">−</button>
+        <span class="qty">${q}</span>
+        <button ${!p.available || !atSelectedPoint ? "disabled" : ""} onclick="change('${escapeHtml(String(p.id))}', 1)">+</button>
+      </div>
+    `;
+    target.appendChild(d);
+  };
+
+  /*
+   * Пошук: плоский список збігів тими самими картками, без
+   * поділу на категорії. Джерело — той самий список products,
+   * уже відфільтрований isVisibleInCatalog у
+   * refreshVisibleProducts, тому правила видимості
+   * (SHOW_ONLY_IN_STOCK, наявність, сток, точка видачі) у
+   * результатах пошуку рівно ті самі, що й у каталозі.
+   */
+  if (searchQuery) {
+    const matches = products.filter(p =>
+      productMatchesSearch(p, searchQuery)
+    );
+
+    if (!matches.length) {
+      catalog.innerHTML =
+        '<div class="loading">' + t("searchNoResults") + "</div>";
+    } else {
+      const resultsWrap = document.createElement("div");
+      resultsWrap.className = "category-products";
+      matches.forEach(p => appendProduct(resultsWrap, p));
+      catalog.appendChild(resultsWrap);
+    }
+
+    catalogInitialized = true;
+
+    renderCart();
+
+    requestAnimationFrame(() => window.scrollTo(0, savedScrollY));
+
+    return;
+  }
+
   /*
    * Группировка товаров по категориям.
    */
@@ -894,53 +1015,6 @@ function render() {
       const categoryProducts = products.filter(
         p => (p.category || t("other")) === cat
       );
-
-      const appendProduct = (target, p) => {
-        const d = document.createElement("div");
-        d.className = "product";
-        const q = cart[p.id] || 0;
-        const photo = p.photo ? `
-          <img src="${escapeHtml(p.photo)}" alt="" class="product-photo">
-        ` : "";
-        const description = descriptionText(p) ? `
-          <div class="description">${escapeHtml(descriptionText(p))}</div>
-        ` : "";
-        const otherPoints = isInStockProduct(p)
-          ? otherPointsWithStock(p)
-          : [];
-        const atSelectedPoint =
-          !isInStockProduct(p) || selectedPointStock(p) > 0;
-        const stockQty = selectedPointStock(p);
-        const stockQtyText = Number.isInteger(stockQty)
-          ? String(stockQty)
-          : String(Math.round(stockQty * 100) / 100);
-        const stockBadge = isInStockProduct(p) ? `
-          <div class="stock-qty">${t("stockLeft")}${stockQtyText}${t("stockPcs")}</div>
-        ` : "";
-        const productType = isInStockProduct(p) ? `
-          <div class="product-type stock-type">${t("canPickupNow")}</div>
-          ${!atSelectedPoint && otherPoints.length ? `
-            <div class="product-type other-point-type">${t("availableAtOtherPoint")}${escapeHtml(otherPoints.map(point => point.name).join(", "))}</div>
-          ` : ""}
-        ` : `
-          <div class="product-type preorder-type">${t("preorderBadge")}</div>
-        `;
-
-        d.innerHTML = `
-          ${photo}
-          ${stockBadge}
-          <h3>${escapeHtml(productName(p))}</h3>
-          ${description}
-          ${productType}
-          <div class="price">${money(p.price)}${!p.available ? t("outOfStock") : ""}</div>
-          <div class="controls">
-            <button ${!p.available ? "disabled" : ""} onclick="change('${escapeHtml(String(p.id))}', -1)">−</button>
-            <span class="qty">${q}</span>
-            <button ${!p.available || !atSelectedPoint ? "disabled" : ""} onclick="change('${escapeHtml(String(p.id))}', 1)">+</button>
-          </div>
-        `;
-        target.appendChild(d);
-      };
 
       if (cat === IN_STOCK_CATEGORY) {
         // Внутри общего раздела наличия показываем подкатегории.
@@ -2559,6 +2633,14 @@ document.getElementById("showOrders").onclick = () => {
 document.querySelectorAll("#langSwitch button").forEach(btn => {
   btn.onclick = () => setLang(btn.dataset.lang);
 });
+
+const searchInput = document.getElementById("searchInput");
+if (searchInput) {
+  searchInput.addEventListener("input", () => {
+    searchQuery = searchInput.value.trim().toLowerCase();
+    render();
+  });
+}
 
 applyStaticTexts();
 renderPickupPoints();
