@@ -2634,7 +2634,23 @@ document.querySelectorAll("#langSwitch button").forEach(btn => {
   btn.onclick = () => setLang(btn.dataset.lang);
 });
 
-const searchInput = document.getElementById("searchInput");
+let searchInput = document.getElementById("searchInput");
+if (!searchInput) {
+  // Поле поиска создаётся из JS: так не нужно обновлять большой
+  // index.html только ради одного элемента.
+  const searchSection = document.createElement("section");
+  searchSection.className = "search";
+  searchSection.innerHTML =
+    '<input id="searchInput" type="search" autocomplete="off" enterkeyhint="search" data-i18n-ph="searchPh">';
+  const catalogSection = document.getElementById("catalog");
+  if (catalogSection && catalogSection.parentNode) {
+    catalogSection.parentNode.insertBefore(searchSection, catalogSection);
+    searchInput = searchSection.querySelector("#searchInput");
+    if (searchInput) {
+      searchInput.placeholder = t("searchPh");
+    }
+  }
+}
 if (searchInput) {
   searchInput.addEventListener("input", () => {
     searchQuery = searchInput.value.trim().toLowerCase();
