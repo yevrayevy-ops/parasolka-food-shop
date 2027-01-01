@@ -18,7 +18,7 @@ const IN_STOCK_CATEGORY = "Товари в наявності";
 
 // Временно показываем только товары в наличии.
 // Чтобы вернуть предзаказные категории — поставьте false.
-const SHOW_ONLY_IN_STOCK = true;
+const SHOW_ONLY_IN_STOCK = false;
 
 /* =========================================================
    PICKUP POINTS (точки выдачи)
@@ -133,6 +133,7 @@ const I18N = {
     stockLeft: "В наявності: ",
     stockPcs: " шт",
     preorderBadge: "📦 Попереднє замовлення · знижка 10%",
+    preorderExpected: "📅 Очікувана дата отримання: ",
     outOfStock: " — немає в наявності",
     onlyAvailable: "Доступно лише ",
     pcs: " шт.",
@@ -237,6 +238,7 @@ const I18N = {
     stockLeft: "In stock: ",
     stockPcs: " pcs",
     preorderBadge: "📦 Pre-order · 10% discount",
+    preorderExpected: "📅 Expected pickup date: ",
     outOfStock: " — out of stock",
     onlyAvailable: "Only ",
     pcs: " pcs available",
@@ -349,6 +351,7 @@ const I18N = {
     stockLeft: "Készleten: ",
     stockPcs: " db",
     preorderBadge: "📦 Előrendelés · 10% kedvezmény",
+    preorderExpected: "📅 Várható átvételi dátum: ",
     outOfStock: " — nincs készleten",
     onlyAvailable: "Csak ",
     pcs: " db érhető el",
@@ -618,6 +621,27 @@ function isInStockProduct(product) {
     String(product?.category || "").trim() ===
     IN_STOCK_CATEGORY
   );
+}
+
+// Передзамовлення: партія закривається в п'ятницю,
+// товар приходить у суботу наступного тижня.
+function preorderExpectedDate() {
+  const now = new Date();
+  const d = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const daysToFriday = (5 - d.getDay() + 7) % 7;
+  d.setDate(d.getDate() + daysToFriday + 8);
+  return d;
+}
+
+function preorderExpectedText() {
+  const locale =
+    lang === "en" ? "en-GB" : lang === "hu" ? "hu-HU" : "uk-UA";
+  const s = new Intl.DateTimeFormat(locale, {
+    weekday: "long",
+    day: "numeric",
+    month: "long"
+  }).format(preorderExpectedDate());
+  return t("preorderExpected") + s;
 }
 
 // Товар из стока со стоком 0 в витрине не показываем вообще.
@@ -892,6 +916,7 @@ function render() {
       ` : ""}
     ` : `
       <div class="product-type preorder-type">${t("preorderBadge")}</div>
+      <div class="product-type preorder-date">${preorderExpectedText()}</div>
     `;
 
     d.innerHTML = `
@@ -1360,6 +1385,17 @@ function renderCart() {
             "
           >
             ${t("preorderSub")}
+          </div>
+
+          <div
+            style="
+              font-size:13px;
+              font-weight:700;
+              color:#806000;
+              margin-bottom:8px;
+            "
+          >
+            ${preorderExpectedText()}
           </div>
       `;
 
@@ -1951,6 +1987,17 @@ function renderOrders(
                   "
                 >
                   ${t("preorderShort")}
+                </div>
+
+                <div
+                  style="
+                    color:#806000;
+                    font-weight:700;
+                    font-size:13px;
+                    margin-bottom:5px;
+                  "
+                >
+                  ${preorderExpectedText()}
                 </div>
 
                 ${renderOrderItems(
