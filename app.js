@@ -129,6 +129,7 @@ const I18N = {
     loadingProducts: "Завантажуємо товари…",
     other: "Інше",
     inStockCat: "🟢 Товари в наявності — можна забрати зараз",
+    preorderCat: "📦 Товари за попереднім замовленням",
     canPickupNow: "🟢 Можна забрати зараз",
     stockLeft: "В наявності: ",
     stockPcs: " шт",
@@ -234,6 +235,7 @@ const I18N = {
     loadingProducts: "Loading products…",
     other: "Other",
     inStockCat: "🟢 In stock — ready for pickup now",
+    preorderCat: "📦 Pre-order items",
     canPickupNow: "🟢 Ready for pickup now",
     stockLeft: "In stock: ",
     stockPcs: " pcs",
@@ -347,6 +349,7 @@ const I18N = {
     loadingProducts: "Termékek betöltése…",
     other: "Egyéb",
     inStockCat: "🟢 Készleten — azonnal átvehető",
+    preorderCat: "📦 Előrendelhető termékek",
     canPickupNow: "🟢 Azonnal átvehető",
     stockLeft: "Készleten: ",
     stockPcs: " db",
@@ -879,6 +882,19 @@ function render() {
       )
     );
 
+  // Общий раздел предзаказа: если пользователь его свернул,
+  // вложенные категории предзаказа тоже считаем закрытыми.
+  const preorderRootEl =
+    catalog.querySelector("details.preorder-root");
+  const preorderRootWasOpen = Boolean(
+    preorderRootEl && preorderRootEl.open
+  );
+  if (preorderRootEl && !preorderRootEl.open) {
+    [...openCategories].forEach(c => {
+      if (c !== IN_STOCK_CATEGORY) openCategories.delete(c);
+    });
+  }
+
   catalog.innerHTML = "";
 
   if (!products.length) {
@@ -998,6 +1014,23 @@ function render() {
     catLabel(a).localeCompare(catLabel(b), catLocale, { sensitivity: "base" })
   );
 
+  // Все категории предзаказа живут внутри одного общего раздела
+  // «Товары по предзаказу», который открывается по группам.
+  const preorderRoot =
+    document.createElement("details");
+  preorderRoot.className = "category preorder-root";
+  preorderRoot.dataset.category = "__preorder__";
+  const preorderSummary =
+    document.createElement("summary");
+  preorderSummary.textContent = t("preorderCat");
+  preorderRoot.appendChild(preorderSummary);
+  const preorderRootItems =
+    document.createElement("div");
+  preorderRoot.appendChild(preorderRootItems);
+  preorderRoot.open =
+    preorderRootWasOpen ||
+    groups.some(c => c !== IN_STOCK_CATEGORY && openCategories.has(c));
+
   groups.forEach(
     (cat, index) => {
       const details =
@@ -1079,11 +1112,23 @@ function render() {
         productsWrap
       );
 
-      catalog.appendChild(
-        details
-      );
+      if (cat === IN_STOCK_CATEGORY) {
+        catalog.appendChild(
+          details
+        );
+      } else {
+        preorderRootItems.appendChild(
+          details
+        );
+      }
     }
   );
+
+  if (preorderRootItems.children.length) {
+    catalog.appendChild(
+      preorderRoot
+    );
+  }
 
   catalogInitialized = true;
 
