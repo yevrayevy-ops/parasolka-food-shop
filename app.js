@@ -464,6 +464,11 @@ function productName(p) {
   return direct || p.name;
 }
 
+function compareProductNames(a, b) {
+  const locale = lang === "uk" ? "uk" : lang === "hu" ? "hu" : "en";
+  return productName(a).localeCompare(productName(b), locale, { sensitivity: "base" });
+}
+
 function orderItemName(item) {
   if (lang === "uk") return item.name;
   const byId = item.id != null
@@ -946,7 +951,7 @@ function render() {
   if (searchQuery) {
     const matches = products.filter(p =>
       productMatchesSearch(p, searchQuery)
-    );
+    ).sort(compareProductNames);
 
     if (!matches.length) {
       catalog.innerHTML =
@@ -987,11 +992,11 @@ function render() {
    * в наличии.
    */
 
-  groups.sort((a, b) => {
-    if (a === IN_STOCK_CATEGORY) return -1;
-    if (b === IN_STOCK_CATEGORY) return 1;
-    return 0;
-  });
+  const catLocale = lang === "uk" ? "uk" : lang === "hu" ? "hu" : "en";
+  const catLabel = c => (c === IN_STOCK_CATEGORY ? t("inStockCat") : categoryName(c));
+  groups.sort((a, b) =>
+    catLabel(a).localeCompare(catLabel(b), catLocale, { sensitivity: "base" })
+  );
 
   groups.forEach(
     (cat, index) => {
@@ -1050,7 +1055,7 @@ function render() {
           subgroups.get(subcategory).push(p);
         });
 
-        [...subgroups.entries()].forEach(([subcategory, items], subIndex) => {
+        [...subgroups.entries()].sort((a, b) => a[0].localeCompare(b[0], lang === "uk" ? "uk" : lang === "hu" ? "hu" : "en", { sensitivity: "base" })).forEach(([subcategory, items], subIndex) => {
           const subDetails = document.createElement("details");
           subDetails.className = "stock-subcategory";
           subDetails.dataset.subcategory = subcategory;
@@ -1064,12 +1069,12 @@ function render() {
 
           const subProducts = document.createElement("div");
           subProducts.className = "category-products";
-          items.forEach(p => appendProduct(subProducts, p));
+          [...items].sort(compareProductNames).forEach(p => appendProduct(subProducts, p));
           subDetails.appendChild(subProducts);
           productsWrap.appendChild(subDetails);
         });
       } else {
-        categoryProducts.forEach(p => appendProduct(productsWrap, p));
+        [...categoryProducts].sort(compareProductNames).forEach(p => appendProduct(productsWrap, p));
       }
 
       details.appendChild(
