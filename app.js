@@ -1011,11 +1011,10 @@ function render() {
       details.dataset.category =
         cat;
 
-      // При первом открытии раздел наличия развёрнут, чтобы товары
-      // сразу были видны. Дальше сохраняется выбор пользователя.
+      // При открытии приложения все категории свёрнуты.
+      // Дальше сохраняется выбор пользователя.
       details.open =
-        openCategories.has(cat) ||
-        (!catalogInitialized && cat === IN_STOCK_CATEGORY);
+        openCategories.has(cat);
 
       const summary =
         document.createElement(
@@ -1060,8 +1059,7 @@ function render() {
           subDetails.className = "stock-subcategory";
           subDetails.dataset.subcategory = subcategory;
           subDetails.open =
-            openSubcategories.has(subcategory) ||
-            !catalogInitialized;
+            openSubcategories.has(subcategory);
 
           const subSummary = document.createElement("summary");
           subSummary.textContent = "🗂 " + categoryName(subcategory);
