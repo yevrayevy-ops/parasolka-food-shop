@@ -2299,6 +2299,7 @@ function updateCheckoutDeliveryUI() {
   const finalTotal = calculation.total + (isDelivery ? DELIVERY_FEE : 0);
   checkoutTotal.innerHTML = `
     <div class="checkout-total-line"><span>${t("itemsWithDiscount")}</span><strong>${money(calculation.total)}</strong></div>
+    ${calculation.preorderItems.length ? `<div style="color:#806000;font-weight:700;font-size:13px;margin:2px 0 4px;">${preorderExpectedText()}</div>` : ""}
     <div class="checkout-total-line"><span>${t("deliveryLabel")}</span><strong>${isDelivery ? money(DELIVERY_FEE) : "0 Ft"}</strong></div>
     <div class="checkout-total-line checkout-grand-total"><span>${t("toPay")}</span><strong>${money(finalTotal)}</strong></div>
   `;
@@ -2652,6 +2653,9 @@ function showOrderSuccess(orderNumber, order) {
       ? `<p><strong>${t("orderNo")}${escapeHtml(orderNumber)}</strong></p>`
       : ""}
     <p>${t("total")} <strong>${money(order.total)}</strong></p>
+    ${order.preorderSubtotal > 0
+      ? `<p style="color:#806000;font-weight:700;">${preorderExpectedText()}</p>`
+      : ""}
     ${!isDelivery && order.pickupPoint?.name
       ? `<p>${t("pickupPointCart")} <strong>${escapeHtml(order.pickupPoint.name)}</strong></p>`
       : ""}
